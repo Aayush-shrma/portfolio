@@ -59,7 +59,8 @@ export default function Home() {
               is MIT.
             </p>
             <p className="font-mono text-[11px] text-faint">
-              No cookies, no analytics, no trackers. The only thing stored is your theme choice, in your own browser.
+              No cookies and no third-party trackers. Page views are counted anonymously with Vercel Web Analytics; the
+              only thing stored is your theme choice, in your own browser.
               Avatar is fan art of Yato from <i>Noragami</i> (Adachitoka); rights belong to their owners.
             </p>
           </div>
