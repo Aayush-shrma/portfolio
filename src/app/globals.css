@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f3f3f2;
+  --line: #e7e6e3;
+  --line-strong: #d4d3cf;
+  --fg: #141414;
+  --muted: #5c5c62;
+  --faint: #8d8d93;
+  --accent: #2b55d6;
+  --accent-soft: #2b55d61a;
+  --ember: #c8322b;
+  --good: #198754;
+  --heat-0: #ecebe8;
+  --heat-1: #c9d6fb;
+  --heat-2: #93acf3;
+  --heat-3: #5a80e6;
+  --heat-4: #2b55d6;
+}
+
+/* Dark theme (default). Ice-blue accent from the avatar's eyes; ember from its sky. */
+.dark {
+  --bg: #09090b;
+  --surface: #0f0f12;
+  --surface-2: #16161a;
+  --line: #1d1d22;
+  --line-strong: #2a2a31;
+  --fg: #ececef;
+  --muted: #9a9aa3;
+  --faint: #61616b;
+  --accent: #a8c1ff;
+  --accent-soft: #a8c1ff1f;
+  --ember: #ff5a4e;
+  --good: #4ade80;
+  --heat-0: #17171b;
+  --heat-1: #1e2a4a;
+  --heat-2: #2f4a8c;
+  --heat-3: #5f85dc;
+  --heat-4: #a8c1ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ember: var(--ember);
+  --color-good: var(--good);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-padding-top: 4rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Faint dot grid that frames the page column */
+.dot-grid {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Diagonal hatching used between sections, like a blueprint margin */
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--line) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, 30px) scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
