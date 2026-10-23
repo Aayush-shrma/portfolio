@@ -33,6 +33,8 @@ export const receipts: Receipt[] = [
   { id: "sb-screenshot", kind: "self", label: "Second Brain · dashboard screenshot from my machine (shown above)" },
   { id: "sb-repo", kind: "source", label: "Second Brain · repository", href: "https://github.com/Aayush-shrma/Second-brain" },
   { id: "daylog-readme", kind: "source", label: "DayLog · README (architecture, key priority, auth)", href: "https://github.com/Aayush-shrma/daylog-v1" },
+  { id: "drawzy-release", kind: "source", label: "Drawzy · v1.2.0 release (installers for Windows, macOS and Linux)", href: "https://github.com/Aayush-shrma/drawzy/releases/tag/v1.2.0" },
+  { id: "drawzy-ci", kind: "source", label: "Drawzy · build.yml (CI that installs and launch-tests every build)", href: "https://github.com/Aayush-shrma/drawzy/blob/main/.github/workflows/build.yml" },
   { id: "valor-bench", kind: "self", label: "Valorant Tracker · local benchmark, not published" },
   { id: "oss-prs", kind: "source", label: "GitHub · merged pull requests by Aayush-shrma", href: "https://github.com/search?q=author%3AAayush-shrma+is%3Apr+is%3Amerged&type=pullrequests" },
   { id: "leetcode", kind: "source", label: "LeetCode · profile Aayush9139 (snapshot at build time)", href: "https://leetcode.com/u/Aayush9139/" },
@@ -50,7 +52,7 @@ export type Project = {
   links: { label: string; href: string }[];
 };
 
-export const projects: Record<"agent" | "secondBrain" | "daylog" | "valorant", Project> = {
+export const projects: Record<"agent" | "secondBrain" | "daylog" | "drawzy" | "valorant", Project> = {
   agent: {
     id: "ai-support-agent",
     name: "AI Support Agent",
@@ -79,6 +81,17 @@ export const projects: Record<"agent" | "secondBrain" | "daylog" | "valorant", P
     links: [
       { label: "Live", href: "https://daylog-v1.vercel.app/" },
       { label: "GitHub", href: "https://github.com/Aayush-shrma/daylog-v1" },
+    ],
+  },
+  drawzy: {
+    id: "drawzy",
+    name: "Drawzy",
+    tagline: "Press Ctrl+Shift+D and draw on anything on your screen, with Excalidraw-style tools. A desktop app for Windows, macOS and Linux that people download and install.",
+    year: "2026",
+    stack: ["JavaScript", "Electron", "Canvas", "Rough.js", "electron-builder", "GitHub Actions"],
+    links: [
+      { label: "Download", href: "https://github.com/Aayush-shrma/drawzy/releases/latest" },
+      { label: "GitHub", href: "https://github.com/Aayush-shrma/drawzy" },
     ],
   },
   valorant: {

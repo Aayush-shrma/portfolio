@@ -47,9 +47,9 @@ export function Hero() {
 
           <PopItem>
             <p className="mt-8 max-w-[58ch] text-[15px] leading-relaxed text-muted text-pretty sm:text-base">
-              I build backend systems in Python: <span className="text-fg">APIs, async pipelines and LLM apps</span>. And I
-              check that they actually work. I compare against a baseline before claiming accuracy, and I test the AI
-              grader against my own ratings before trusting its scores.
+              Computer Science undergraduate (B.Tech, 2027) building backend systems in Python:{" "}
+              <span className="text-fg">REST APIs, async pipelines and LLM applications</span>. I ship end to end, from
+              data model to release, and I measure results against a baseline before I report them.
             </p>
           </PopItem>
 
@@ -57,9 +57,9 @@ export function Hero() {
             <div className="mt-6 max-w-[58ch] rounded-lg border border-dashed border-line-strong px-4 py-3">
               <div className="font-mono text-[10px] uppercase tracking-wider text-faint">how to read this page</div>
               <p className="mt-1 text-sm leading-relaxed text-muted">
-                Every number links to its source. For example, my support-ticket classifier hit{" "}
-                <Claim id="agent-report">92.1%</Claim> accuracy. Hover or tap the{" "}
-                <span className="font-mono text-[12px] text-accent">[1]</span> to see where that number comes from.
+                Every number on this page links to its source. Hover or tap a marker like the one on{" "}
+                <Claim id="agent-report">92.1%</Claim>, my support-ticket classifier&apos;s accuracy, to see where it
+                comes from.
               </p>
             </div>
           </PopItem>
