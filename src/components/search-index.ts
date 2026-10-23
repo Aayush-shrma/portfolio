@@ -11,7 +11,7 @@ export type Doc = {
 };
 
 export const docs: Doc[] = [
-  { kind: "section", title: "Work", hint: "Four projects, each with its numbers and where they came from", href: "#work", keywords: "projects built work portfolio" },
+  { kind: "section", title: "Work", hint: "Five projects, each with its numbers and where they came from", href: "#work", keywords: "projects built work portfolio" },
   { kind: "section", title: "Open source", hint: "Merged PRs to matterbridge and laya-guard", href: "#oss", keywords: "open source oss pull requests contributions merged" },
   { kind: "section", title: "Activity", hint: "LeetCode + GitHub heatmap for the last year", href: "#activity", keywords: "leetcode dsa algorithms heatmap streak github contributions consistency" },
   { kind: "section", title: "Stack", hint: "Languages, frameworks, databases, tools", href: "#stack", keywords: "skills stack technologies languages tools" },
@@ -21,6 +21,7 @@ export const docs: Doc[] = [
   { kind: "project", title: "AI Support Agent", hint: "92.1% intent accuracy vs 55.2% baseline · RAG · LLM judge check", href: "#ai-support-agent", keywords: "llm rag classification intent few-shot prompting groq chromadb eval evaluation judge baseline support tickets apple twitter python pandas" },
   { kind: "project", title: "Second Brain", hint: "Local hybrid search over files, history, clipboard", href: "#second-brain", keywords: "fastapi react sqlite fts5 chromadb vector hybrid search ollama ocr embeddings watchdog websockets async local privacy desktop daemon" },
   { kind: "project", title: "DayLog", hint: "Live #100DaysOfCode logger · FastAPI + Postgres", href: "#daylog", keywords: "fastapi postgres postgresql neon sqlalchemy react typescript tailwind auth argon2 oauth google gemini groq deployed live vercel render docker pytest vitest heatmap streak" },
+  { kind: "project", title: "Drawzy", hint: "Draw on your screen · Windows, macOS and Linux", href: "#drawzy", keywords: "electron desktop app javascript canvas excalidraw overlay hotkey linux wayland macos windows ci github actions installer release" },
   { kind: "project", title: "Valorant Tracker", hint: "Flask + MongoDB stats tracker", href: "#valorant-tracker", keywords: "flask mongodb rest api mvc javascript games valorant stats" },
 
   { kind: "skill", title: "Python", hint: "Primary language: every backend here", href: "#stack", keywords: "python" },

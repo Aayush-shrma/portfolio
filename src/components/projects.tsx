@@ -324,13 +324,44 @@ function DayLog() {
   );
 }
 
+function Drawzy() {
+  const p = projects.drawzy;
+  return (
+    <article id={p.id} className="scroll-mt-20 space-y-5">
+      <ProjectHeader p={p} n={4} />
+      <Screenshot src="/projects/drawzy.webp" alt="Drawzy in dark mode, pointing out a bug in a code editor with hand-drawn arrows and notes" href="https://github.com/Aayush-shrma/drawzy" title="Drawzy · draw on anything on your screen" />
+
+      <StatRow>
+        {[
+          <Stat key="a" value={<Claim id="drawzy-release">3</Claim>} label="operating systems" />,
+          <Stat key="b" value={<Claim id="drawzy-release">5</Claim>} label="installer formats" />,
+          <Stat key="c" value={<Claim id="drawzy-ci">4</Claim>} label="OSes tested per build" />,
+        ]}
+      </StatRow>
+
+      <ul className="grid gap-x-6 gap-y-2 text-sm text-muted sm:grid-cols-2">
+        {[
+          ["Out of the way", "a transparent, click-through window above every app; one hotkey switches between passing clicks through and drawing"],
+          ["Excalidraw-compatible", "the same hand-drawn shapes and pressure-smoothed pen, and it opens and saves .excalidraw files"],
+          ["Wayland", "apps can't grab global hotkeys there, so on GNOME it registers the shortcut in the desktop's own keyboard settings"],
+          ["Tested before release", "CI installs the real .deb on Ubuntu and .rpm on Fedora and launches the app before anything ships"],
+        ].map(([k, v]) => (
+          <li key={k} className="border-l border-line pl-3">
+            <span className="text-fg">{k}.</span> {v}
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
 function Valorant() {
   const p = projects.valorant;
   return (
     <article id={p.id} className="scroll-mt-20 rounded-lg border border-dashed border-line-strong p-4">
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="font-semibold tracking-tight">
-          <span className="mr-2 font-mono text-xs font-normal text-faint">P4</span>
+          <span className="mr-2 font-mono text-xs font-normal text-faint">P5</span>
           {p.name}
         </h3>
         <span className="font-mono text-[11px] text-faint">{p.year}</span>
@@ -357,6 +388,7 @@ export function Projects() {
       <SupportAgent />
       <SecondBrain />
       <DayLog />
+      <Drawzy />
       <Valorant />
     </div>
   );
