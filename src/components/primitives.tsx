@@ -20,7 +20,7 @@ export function Section({
   return (
     <section id={id}>
       <DrawLine />
-      <Reveal className="flex items-center justify-between px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-faint sm:px-6">
+      <Reveal className="flex items-center justify-between px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-faint sm:px-6 lg:px-10">
         <span>
           <span className="text-accent">{index}</span> / {label}
         </span>
@@ -29,7 +29,7 @@ export function Section({
         </a>
       </Reveal>
       <DrawLine />
-      <div className="px-4 py-8 sm:px-6 sm:py-10">
+      <div className="px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-14">
         {title && (
           <h2 className="mb-6 text-xl font-semibold tracking-tight text-balance sm:text-2xl">
             <WordReveal text={title} />
@@ -62,7 +62,7 @@ export function Claim({ id, children, strong = true }: { id: string; children: R
 export function Tag({ children, tone = "default" }: { children: React.ReactNode; tone?: "default" | "accent" }) {
   return (
     <span
-      className={`inline-flex items-center rounded border px-1.5 py-0.5 font-mono text-[11px] leading-none ${
+      className={`inline-flex items-center rounded border px-1.5 py-0.5 font-mono text-[11px] leading-none transition-colors duration-200 hover:border-line-strong hover:text-fg ${
         tone === "accent" ? "border-accent/30 bg-accent-soft text-accent" : "border-line bg-surface-2 text-muted"
       }`}
     >

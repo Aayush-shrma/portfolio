@@ -1,33 +1,51 @@
 import Image from "next/image";
 import { projects, type Project } from "@/data/content";
 import { Bar, SplitBar } from "./charts";
-import { PopGroup, PopItem, ScrollTilt } from "./motion";
+import { PopGroup, PopItem, PopSpan, ScrollTilt } from "./motion";
 import { Pipeline } from "./pipeline";
-import { Claim, ExtLink, Stat, Tag } from "./primitives";
+import { Claim, Stat, Tag } from "./primitives";
 import { Reveal } from "./reveal";
+import { ArrowIcon } from "./icons";
+import { Spotlight } from "./spotlight";
+
+const list = [projects.agent, projects.secondBrain, projects.daylog, projects.drawzy];
+const pc = (p: Project) => ({ ["--pc" as string]: p.color }) as React.CSSProperties;
 
 function ProjectHeader({ p, n }: { p: Project; n: number }) {
   return (
     <Reveal>
     <header>
-      <div className="flex items-baseline justify-between gap-4">
-        <h3 className="text-lg font-semibold tracking-tight">
-          <span className="mr-2 font-mono text-xs font-normal text-faint">P{n}</span>
-          {p.name}
-        </h3>
-        <span className="font-mono text-[11px] text-faint">{p.year}</span>
+      <div className="flex items-center gap-3">
+        <span className="pc-soft pc-border pc-text grid size-9 shrink-0 place-items-center rounded-lg border font-mono text-xs font-semibold">
+          {String(n).padStart(2, "0")}
+        </span>
+        <h3 className="text-xl font-semibold tracking-tight lg:text-2xl">{p.name}</h3>
+        <span className="ml-auto font-mono text-[11px] text-faint">
+          {p.year} · {n}/{list.length}
+        </span>
       </div>
       <p className="mt-2 max-w-[62ch] text-[15px] leading-relaxed text-muted text-pretty">{p.tagline}</p>
-      <div className="mt-3 flex flex-wrap gap-1.5">
+      <PopGroup className="mt-3 flex flex-wrap gap-1.5" stagger={0.04}>
         {p.stack.map((s) => (
-          <Tag key={s}>{s}</Tag>
+          <PopSpan key={s}>
+            <Tag>{s}</Tag>
+          </PopSpan>
         ))}
-      </div>
-      <div className="mt-3 flex gap-4">
-        {p.links.map((l) => (
-          <ExtLink key={l.href} href={l.href}>
+      </PopGroup>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {p.links.map((l, i) => (
+          <a
+            key={l.href}
+            href={l.href}
+            target="_blank"
+            rel="noreferrer"
+            className={`group/btn inline-flex h-9 items-center gap-1.5 rounded-md border px-3.5 text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 ${
+              i === 0 ? "pc-soft pc-border pc-text hover:brightness-125" : "border-line text-muted hover:border-line-strong hover:text-fg"
+            }`}
+          >
             {l.label}
-          </ExtLink>
+            <ArrowIcon width={13} height={13} className="transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+          </a>
         ))}
       </div>
     </header>
@@ -37,27 +55,29 @@ function ProjectHeader({ p, n }: { p: Project; n: number }) {
 
 function Panel({ title, children, aside }: { title: string; children: React.ReactNode; aside?: React.ReactNode }) {
   return (
-    <Reveal className="rounded-lg border border-line bg-surface transition-colors duration-300 hover:border-line-strong">
+    <Reveal>
+    <Spotlight className="pc-hover-border rounded-lg border border-line bg-surface transition-colors duration-300">
       <div className="flex items-center justify-between border-b border-line px-3 py-2 font-mono text-[10px] uppercase tracking-wider text-faint">
         <span>{title}</span>
         {aside}
       </div>
-      <div className="p-3">{children}</div>
+      <div className="relative z-10 p-3">{children}</div>
+    </Spotlight>
     </Reveal>
   );
 }
 
 function Screenshot({ src, alt, href, title }: { src: string; alt: string; href?: string; title: string }) {
   const img = (
-    <div className="overflow-hidden rounded-lg border border-line-strong bg-surface">
+    <Spotlight className="pc-hover-border rounded-lg border border-line-strong bg-surface transition-colors duration-300">
       <div className="flex items-center gap-1.5 border-b border-line px-3 py-2">
         <span className="size-2 rounded-full bg-line-strong" />
         <span className="size-2 rounded-full bg-line-strong" />
         <span className="size-2 rounded-full bg-line-strong" />
         <span className="ml-2 truncate font-mono text-[10px] text-faint">{title}</span>
       </div>
-      <Image src={src} alt={alt} width={1600} height={820} sizes="(min-width: 768px) 720px, 100vw" className="h-auto w-full" />
-    </div>
+      <Image src={src} alt={alt} width={1600} height={820} sizes="(min-width: 1024px) 940px, (min-width: 768px) 720px, 100vw" className="h-auto w-full" />
+    </Spotlight>
   );
   return (
     <ScrollTilt>
@@ -82,22 +102,14 @@ function StatRow({ children }: { children: React.ReactNode[] }) {
   );
 }
 
-const funnel = [
-  { label: "raw support tweets", value: 2_800_000, text: "2.8M" },
-  { label: "AppleSupport rows", value: 213_000, text: "~213k" },
-  { label: "issue → reply pairs", value: 106_000, text: "~106k" },
-  { label: "known-good resolutions (RAG index)", value: 3_000, text: "~3,000" },
-  { label: "hand-labeled golden set", value: 239, text: "239" },
-];
-const logPct = (v: number) => (Math.log10(v) / Math.log10(funnel[0].value)) * 100;
 
 function SupportAgent() {
   const p = projects.agent;
   return (
-    <article id={p.id} className="scroll-mt-20 space-y-5">
+    <article id={p.id} style={pc(p)} className="scroll-mt-20 space-y-5">
       <ProjectHeader p={p} n={1} />
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div>
         <Panel title="Intent accuracy · 6 classes" aside={<span>n = 239</span>}>
           <div className="space-y-3">
             {[
@@ -117,27 +129,10 @@ function SupportAgent() {
             ))}
           </div>
           <p className="mt-3 text-xs leading-relaxed text-faint">
-            One class is 55% of the data, so 55.2% is the floor. Any accuracy claim has to beat that first.
+            One class is 55% of the data, so 55.2% is the floor to beat.
           </p>
         </Panel>
 
-        <Panel title="Data funnel · log scale">
-          <ul className="space-y-2">
-            {funnel.map((f) => (
-              <li key={f.label}>
-                <div className="mb-1 flex justify-between gap-2 text-xs">
-                  <span className="truncate text-muted">{f.label}</span>
-                  <Claim id="agent-readme" strong={false}>
-                    {f.text}
-                  </Claim>
-                </div>
-                <div className="h-1.5 rounded-full bg-line">
-                  <div className="h-full rounded-full bg-accent/70" style={{ width: `${logPct(f.value)}%` }} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Panel>
       </div>
 
       <Panel title="Auto-handle vs escalate · golden set">
@@ -153,8 +148,7 @@ function SupportAgent() {
           </span>
         </div>
         <p className="mt-3 text-xs leading-relaxed text-faint">
-          Conservative on purpose. Billing, account access and hardware-safety issues always go to a person. A wrong
-          auto-reply costs more than a slow one.
+          Billing, account and safety issues always go to a person.
         </p>
       </Panel>
 
@@ -162,9 +156,8 @@ function SupportAgent() {
         <div className="font-mono text-[10px] uppercase tracking-wider text-ember">The part most demos leave out</div>
         <p className="mt-2 text-[15px] leading-relaxed text-fg text-pretty">I graded the grader, and it failed.</p>
         <p className="mt-1 text-sm leading-relaxed text-muted text-pretty">
-          I scored 10 generated replies myself, blind, and compared them with the LLM judge&apos;s scores. The judge was
-          lenient and couldn&apos;t rank quality, so its scores are reported as unvalidated instead of being passed off as
-          results.
+          I blind-scored 10 replies and compared with the LLM judge. It was too lenient, so I report its scores as
+          unvalidated.
         </p>
         <div className="mt-4">
           <StatRow>
@@ -175,10 +168,6 @@ function SupportAgent() {
             ]}
           </StatRow>
         </div>
-        <p className="mt-3 text-xs text-faint">
-          Also documented: <Claim id="agent-report" strong={false}>5</Claim> failure modes and <Claim id="agent-decisions" strong={false}>15</Claim> non-obvious design
-          decisions.
-        </p>
       </div>
     </article>
   );
@@ -187,7 +176,7 @@ function SupportAgent() {
 function SecondBrain() {
   const p = projects.secondBrain;
   return (
-    <article id={p.id} className="scroll-mt-20 space-y-5">
+    <article id={p.id} style={pc(p)} className="scroll-mt-20 space-y-5">
       <ProjectHeader p={p} n={2} />
       <Screenshot src="/projects/second-brain.webp" alt="Second Brain dashboard showing indexed documents, browser logs and a recent activity timeline" title="Second Brain · Your PC's Memory Layer" />
 
@@ -203,71 +192,12 @@ function SecondBrain() {
       <Pipeline
         label="indexing + search pipeline"
         stages={[
-          {
-            name: "Watch",
-            tech: "watchdog",
-            detail: (
-              <>
-                A background tray daemon watches Desktop, Documents and Downloads in real time and pulls browser history from{" "}
-                <span className="text-fg">Chrome, Edge, Firefox and Brave</span>, plus the clipboard. A single-instance
-                lockfile stops two daemons fighting over one index, and CPU throttling keeps it out of the way.
-              </>
-            ),
-          },
-          {
-            name: "Extract",
-            tech: "OCR · VLM",
-            detail: (
-              <>
-                PDF, DOCX, PPTX, code and plain text are parsed directly. Screenshots and images go through{" "}
-                <span className="text-fg">Tesseract OCR</span> and get a caption from a local vision model (Qwen2.5-VL), so
-                &ldquo;that receipt I screenshotted&rdquo; is findable.
-              </>
-            ),
-          },
-          {
-            name: "Embed",
-            tech: "MiniLM-L6",
-            detail: (
-              <>
-                Text chunks are embedded locally with <span className="text-fg">sentence-transformers all-MiniLM-L6-v2</span>.
-                An async LLM pass auto-tags each item with categories, topics and a summary.
-              </>
-            ),
-          },
-          {
-            name: "Store",
-            tech: "Chroma + FTS5",
-            detail: (
-              <>
-                Two indexes over the same items: <span className="text-fg">ChromaDB</span> for vectors and{" "}
-                <span className="text-fg">SQLite FTS5</span> for exact words, file names and paths. Metadata, exclusions and
-                chat logs live in SQLite too.
-              </>
-            ),
-          },
-          {
-            name: "Rank",
-            tech: "hybrid",
-            detail: (
-              <>
-                Vector hits catch meaning (e.g. &ldquo;tax stuff&rdquo; can surface a file named{" "}
-                <span className="font-mono text-xs">ITR_2025.pdf</span>), FTS5 catches exact terms. Results are merged and <span className="text-fg">re-ranked by recency</span>. If
-                Chroma is unavailable, a NumPy cosine-similarity fallback keeps semantic search working.
-              </>
-            ),
-          },
-          {
-            name: "Serve",
-            tech: "FastAPI · WS",
-            detail: (
-              <>
-                FastAPI serves a React dashboard. Tagging progress streams over <span className="text-fg">WebSockets</span>,
-                so new items appear live. Q&amp;A runs on Ollama and cites the files it used. A global hotkey opens a
-                Spotlight-style search bar.
-              </>
-            ),
-          },
+          { name: "Watch", tech: "watchdog", detail: "A tray daemon watches your folders, browser history (Chrome, Edge, Firefox, Brave) and clipboard." },
+          { name: "Extract", tech: "OCR · VLM", detail: "Documents are parsed directly; screenshots get OCR and a caption from a local vision model." },
+          { name: "Embed", tech: "MiniLM-L6", detail: "Text is embedded locally, and an LLM auto-tags each item with topics and a summary." },
+          { name: "Store", tech: "Chroma + FTS5", detail: "ChromaDB holds the vectors; SQLite FTS5 holds exact words, file names and paths." },
+          { name: "Rank", tech: "hybrid", detail: "Meaning and exact matches are merged and re-ranked by recency." },
+          { name: "Serve", tech: "FastAPI · WS", detail: "A React dashboard with live updates over WebSockets and a Spotlight-style search bar." },
         ]}
       />
       </Reveal>
@@ -283,7 +213,7 @@ function DayLog() {
     { k: "no-AI fallback", d: "plain-code tidy-up, so the app still works" },
   ];
   return (
-    <article id={p.id} className="scroll-mt-20 space-y-5">
+    <article id={p.id} style={pc(p)} className="scroll-mt-20 space-y-5">
       <ProjectHeader p={p} n={3} />
       <Screenshot src="/projects/daylog.webp" alt="DayLog landing page: 'Turn a messy log into a clean one', with a sample post and a year heatmap" href="https://daylog-v1.vercel.app/" title="daylog-v1.vercel.app" />
 
@@ -302,18 +232,15 @@ function DayLog() {
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-xs leading-relaxed text-faint">
-          The LLM sits behind one function. Streaks, heatmap levels and counts are plain code, so they&apos;re right even
-          when the model is down.
-        </p>
+        <p className="mt-3 text-xs leading-relaxed text-faint">Streaks and the heatmap are plain code, so they work even when the model is down.</p>
       </Panel>
 
       <ul className="grid gap-x-6 gap-y-2 text-sm text-muted sm:grid-cols-2">
         {[
-          ["Own auth", "email + password with argon2, Google sign-in, hashed verification tokens, rate-limited login"],
-          ["Same-origin by design", "FastAPI serves the build; Vercel rewrites proxy to Render so the session cookie never goes cross-site"],
-          ["Shipped", "multi-stage Dockerfile, Postgres on Neon in prod, SQLite locally"],
-          ["Tested", "pytest with network mocked; Vitest for the heatmap and form validation"],
+          ["Own auth", "argon2, Google sign-in, rate-limited login"],
+          ["Tested", "148 tests with pytest and Vitest"],
+          ["Shipped", "Docker on Render, Postgres on Neon"],
+          ["Same-origin", "session cookie never goes cross-site"],
         ].map(([k, v]) => (
           <li key={k} className="border-l border-line pl-3">
             <span className="text-fg">{k}.</span> {v}
@@ -327,7 +254,7 @@ function DayLog() {
 function Drawzy() {
   const p = projects.drawzy;
   return (
-    <article id={p.id} className="scroll-mt-20 space-y-5">
+    <article id={p.id} style={pc(p)} className="scroll-mt-20 space-y-5">
       <ProjectHeader p={p} n={4} />
       <Screenshot src="/projects/drawzy.webp" alt="Drawzy in dark mode, pointing out a bug in a code editor with hand-drawn arrows and notes" href="https://github.com/Aayush-shrma/drawzy" title="Drawzy · draw on anything on your screen" />
 
@@ -341,10 +268,10 @@ function Drawzy() {
 
       <ul className="grid gap-x-6 gap-y-2 text-sm text-muted sm:grid-cols-2">
         {[
-          ["Out of the way", "a transparent, click-through window above every app; one hotkey switches between passing clicks through and drawing"],
-          ["Excalidraw-compatible", "the same hand-drawn shapes and pressure-smoothed pen, and it opens and saves .excalidraw files"],
-          ["Wayland", "apps can't grab global hotkeys there, so on GNOME it registers the shortcut in the desktop's own keyboard settings"],
-          ["Tested before release", "CI installs the real .deb on Ubuntu and .rpm on Fedora and launches the app before anything ships"],
+          ["Out of the way", "click-through overlay above every app"],
+          ["Excalidraw-compatible", "opens and saves .excalidraw files"],
+          ["Wayland", "registers its shortcut through GNOME settings"],
+          ["Tested before release", "CI installs and launches every build"],
         ].map(([k, v]) => (
           <li key={k} className="border-l border-line pl-3">
             <span className="text-fg">{k}.</span> {v}
@@ -355,41 +282,56 @@ function Drawzy() {
   );
 }
 
-function Valorant() {
-  const p = projects.valorant;
+
+/** Full-width hatched band between projects, so each one reads as its own block. */
+function ProjectDivider({ next }: { next: Project }) {
   return (
-    <article id={p.id} className="scroll-mt-20 rounded-lg border border-dashed border-line-strong p-4">
-      <div className="flex items-baseline justify-between gap-4">
-        <h3 className="font-semibold tracking-tight">
-          <span className="mr-2 font-mono text-xs font-normal text-faint">P5</span>
-          {p.name}
-        </h3>
-        <span className="font-mono text-[11px] text-faint">{p.year}</span>
-      </div>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted">
-        {p.tagline} Designed, modelled and built solo, with API responses under{" "}
-        <Claim id="valor-bench">200 ms</Claim> in local benchmarks.
-      </p>
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        {p.stack.map((s) => (
-          <Tag key={s}>{s}</Tag>
-        ))}
-        <ExtLink href={p.links[0].href} className="ml-auto">
-          GitHub
-        </ExtLink>
-      </div>
-    </article>
+    <div
+      aria-hidden
+      style={{
+        ...pc(next),
+        backgroundImage: "repeating-linear-gradient(-45deg, color-mix(in oklab, var(--pc) 22%, transparent) 0 1px, transparent 1px 7px)",
+      }}
+      className="-mx-4 my-14 h-6 border-y border-line sm:-mx-6 lg:-mx-10 lg:my-16"
+    />
+  );
+}
+
+/** Coloured shortcuts to each project, so you can jump straight to the one you care about. */
+function ProjectIndex() {
+  return (
+    <nav aria-label="Projects" className="mb-12">
+      <PopGroup className="grid grid-cols-2 gap-2 sm:grid-cols-4" stagger={0.08}>
+      {list.map((p, i) => (
+        <PopItem key={p.id}>
+        <a
+          href={`#${p.id}`}
+          style={pc(p)}
+          className="group pc-hover-border block h-full rounded-lg border border-line bg-surface p-3 transition-all duration-200 hover:-translate-y-0.5"
+        >
+          <span className="pc-text font-mono text-[11px]">{String(i + 1).padStart(2, "0")}</span>
+          <span className="mt-1 block text-sm font-medium text-fg">{p.name}</span>
+          <span className="mt-0.5 block truncate text-xs text-faint">{p.stack.slice(0, 3).join(" · ")}</span>
+          <span aria-hidden className="pc-soft mt-3 block h-1 w-6 rounded-full transition-all duration-300 group-hover:w-full" style={{ backgroundColor: "var(--pc)" }} />
+        </a>
+        </PopItem>
+      ))}
+      </PopGroup>
+    </nav>
   );
 }
 
 export function Projects() {
   return (
-    <div className="space-y-14">
+    <div>
+      <ProjectIndex />
       <SupportAgent />
+      <ProjectDivider next={projects.secondBrain} />
       <SecondBrain />
+      <ProjectDivider next={projects.daylog} />
       <DayLog />
+      <ProjectDivider next={projects.drawzy} />
       <Drawzy />
-      <Valorant />
     </div>
   );
 }

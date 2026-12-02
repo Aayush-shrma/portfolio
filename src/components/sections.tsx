@@ -12,8 +12,7 @@ export function OpenSource() {
   return (
     <div>
       <p className="mb-5 max-w-[60ch] text-[15px] leading-relaxed text-muted">
-        Small fixes in other people&apos;s codebases: read the code, match their conventions, add the test, get it
-        merged. <Claim id="oss-prs">{pullRequests.length}</Claim> merged so far.
+        <Claim id="oss-prs">{pullRequests.length}</Claim> pull requests merged into other people&apos;s projects.
       </p>
       <PopGroup className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface" stagger={0.12}>
         {pullRequests.map((pr) => (
@@ -116,8 +115,7 @@ export function Contact() {
           <br className="hidden sm:block" /> who checks their own work?
         </h2>
         <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-muted">
-          I&apos;m looking for a software engineering internship (2027 batch), in Bangalore or anywhere I can relocate to.
-          The fastest way to reach me is email.
+          Looking for a software engineering internship (2027 batch). Open to relocation. Email is fastest.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <a
@@ -144,9 +142,8 @@ export function Receipts() {
   return (
     <div>
       <p className="mb-4 max-w-[60ch] text-sm leading-relaxed text-muted">
-        Where every number above comes from. Items marked <span className="font-mono text-[12px] text-faint">*</span> are
-        self-reported, with no public source yet, and are labelled that way wherever they appear. Activity stats were
-        snapshotted on {fmtDate(activity.fetchedAt.slice(0, 10))}.
+        Sources for every number above. <span className="font-mono text-[12px] text-faint">*</span> means
+        self-reported. Stats from {fmtDate(activity.fetchedAt.slice(0, 10))}.
       </p>
       <ol className="space-y-1.5 font-mono text-[12px]">
         {receipts.map((r, i) => (

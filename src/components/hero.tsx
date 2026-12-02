@@ -2,8 +2,6 @@ import Image from "next/image";
 import { profile } from "@/data/content";
 import { FileIcon, GitHubIcon, LeetCodeIcon, LinkedInIcon, MailIcon, XIcon } from "./icons";
 import { LocalTime } from "./live";
-import { HeroParallax, PopGroup, PopItem } from "./motion";
-import { Claim } from "./primitives";
 
 const socials = [
   { href: profile.links.github, label: "GitHub", icon: GitHubIcon },
@@ -19,12 +17,16 @@ export function Hero() {
       {/* ember glow, borrowed from the avatar's sky */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 -left-24 size-72 animate-[drift_14s_ease-in-out_infinite] rounded-full bg-ember opacity-[0.07] blur-3xl dark:opacity-[0.12]"
+        className="pointer-events-none absolute -top-10 right-[-6rem] size-80 animate-[drift_18s_ease-in-out_infinite_reverse] rounded-full will-change-transform bg-accent opacity-[0.06] blur-3xl dark:opacity-[0.1]"
       />
-      <HeroParallax>
-        <PopGroup className="relative px-4 pt-12 pb-10 sm:px-6 sm:pt-16" stagger={0.09}>
-          <PopItem className="flex items-center gap-4">
-            <div className="relative">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-24 -left-24 size-72 animate-[drift_14s_ease-in-out_infinite] rounded-full will-change-transform bg-ember opacity-[0.07] blur-3xl dark:opacity-[0.12]"
+      />
+      <div className="relative px-4 pt-12 pb-10 sm:px-6 sm:pt-16 lg:px-10 lg:pt-20 lg:pb-14">
+          <div className="rise flex items-center gap-4">
+            <div className="popin relative">
+            <div className="relative animate-[float_5s_ease-in-out_infinite_0.7s]">
               <Image
                 src="/avatar.webp"
                 alt="Avatar: anime-style portrait with glowing blue eyes on a red sky"
@@ -37,64 +39,51 @@ export function Hero() {
                 <span className="size-2 animate-pulse rounded-full bg-good" />
               </span>
             </div>
+            </div>
             <div className="min-w-0">
-              <h1 className="text-2xl font-semibold tracking-tight sm:text-[28px]">{profile.name}</h1>
+              <h1 className="text-2xl font-semibold tracking-tight sm:text-[28px] lg:text-[34px]">{profile.name}</h1>
               <p className="font-mono text-xs text-muted sm:text-[13px]">
                 {profile.role} <span className="text-faint">·</span> <LocalTime timeZone={profile.timezone} />
               </p>
             </div>
-          </PopItem>
+          </div>
 
-          <PopItem>
-            <p className="mt-8 max-w-[58ch] text-[15px] leading-relaxed text-muted text-pretty sm:text-base">
-              Computer Science undergraduate (B.Tech, 2027) building backend systems in Python:{" "}
-              <span className="text-fg">REST APIs, async pipelines and LLM applications</span>. I ship end to end, from
-              data model to release, and I measure results against a baseline before I report them.
-            </p>
-          </PopItem>
+          <p className="rise mt-8 max-w-[52ch] text-[15px] leading-relaxed text-muted text-pretty [animation-delay:80ms] sm:text-base lg:text-[17px]">
+            CS undergrad (B.Tech 2027) building <span className="text-fg">backend systems in Python</span> and full-stack
+            apps with the MERN stack. I measure results before I report them.
+          </p>
 
-          <PopItem>
-            <div className="mt-6 max-w-[58ch] rounded-lg border border-dashed border-line-strong px-4 py-3">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-faint">how to read this page</div>
-              <p className="mt-1 text-sm leading-relaxed text-muted">
-                Every number on this page links to its source. Hover or tap a marker like the one on{" "}
-                <Claim id="agent-report">92.1%</Claim>, my support-ticket classifier&apos;s accuracy, to see where it
-                comes from.
-              </p>
-            </div>
-          </PopItem>
-
-          <PopItem className="mt-8 flex flex-wrap items-center gap-2">
+          <div className="rise mt-8 flex flex-wrap items-center gap-2 [animation-delay:160ms]">
             <span className="inline-flex items-center gap-2 rounded-full border border-good/30 bg-good/10 px-3 py-1 font-mono text-[11px] text-good">
               <span className="size-1.5 rounded-full bg-good" />
               {profile.status}
             </span>
             <span className="font-mono text-[11px] text-faint">{profile.location}</span>
-          </PopItem>
+          </div>
 
-          <PopItem className="mt-6 flex flex-wrap items-center gap-1.5">
-            {socials.map(({ href, label, icon: Icon }) => (
+          <div className="mt-6 flex flex-wrap items-center gap-1.5">
+            {socials.map(({ href, label, icon: Icon }, i) => (
               <a
+                style={{ animationDelay: `${280 + i * 60}ms` }}
                 key={label}
                 href={href}
                 {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
                 aria-label={label}
                 title={label}
-                className="grid size-9 place-items-center rounded-md border border-line bg-surface text-muted transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-1 hover:border-line-strong hover:text-fg active:scale-90"
+                className="popin grid size-9 place-items-center rounded-md border border-line bg-surface text-muted transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-1 hover:border-line-strong hover:text-fg active:scale-90"
               >
                 <Icon />
               </a>
             ))}
             <a
               href={profile.resume}
-              className="ml-1 inline-flex h-9 items-center gap-2 rounded-md bg-fg px-3 text-sm font-medium text-bg transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-1 active:scale-95"
+              className="popin ml-1 inline-flex h-9 items-center gap-2 rounded-md bg-fg px-3 text-sm font-medium text-bg [animation-delay:600ms] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-1 active:scale-95"
             >
               <FileIcon width={14} height={14} />
               Resume
             </a>
-          </PopItem>
-        </PopGroup>
-      </HeroParallax>
+          </div>
+      </div>
     </div>
   );
 }

@@ -22,14 +22,13 @@ export const docs: Doc[] = [
   { kind: "project", title: "Second Brain", hint: "Local hybrid search over files, history, clipboard", href: "#second-brain", keywords: "fastapi react sqlite fts5 chromadb vector hybrid search ollama ocr embeddings watchdog websockets async local privacy desktop daemon" },
   { kind: "project", title: "DayLog", hint: "Live #100DaysOfCode logger · FastAPI + Postgres", href: "#daylog", keywords: "fastapi postgres postgresql neon sqlalchemy react typescript tailwind auth argon2 oauth google gemini groq deployed live vercel render docker pytest vitest heatmap streak" },
   { kind: "project", title: "Drawzy", hint: "Draw on your screen · Windows, macOS and Linux", href: "#drawzy", keywords: "electron desktop app javascript canvas excalidraw overlay hotkey linux wayland macos windows ci github actions installer release" },
-  { kind: "project", title: "Valorant Tracker", hint: "Flask + MongoDB stats tracker", href: "#valorant-tracker", keywords: "flask mongodb rest api mvc javascript games valorant stats" },
 
   { kind: "skill", title: "Python", hint: "Primary language: every backend here", href: "#stack", keywords: "python" },
   { kind: "skill", title: "FastAPI", hint: "Used in Second Brain and DayLog", href: "#second-brain", keywords: "fastapi api backend rest" },
   { kind: "skill", title: "PostgreSQL", hint: "DayLog runs on Postgres (Neon) in production", href: "#daylog", keywords: "postgres postgresql sql database neon" },
   { kind: "skill", title: "SQLite FTS5", hint: "Full-text half of Second Brain's hybrid search", href: "#second-brain", keywords: "sqlite fts5 full text search sql" },
   { kind: "skill", title: "ChromaDB", hint: "Vector store in Second Brain and the Support Agent", href: "#second-brain", keywords: "chromadb vector database embeddings semantic" },
-  { kind: "skill", title: "MongoDB", hint: "Valorant Tracker's datastore", href: "#valorant-tracker", keywords: "mongodb nosql database" },
+  { kind: "skill", title: "MongoDB", hint: "MERN stack", href: "#stack", keywords: "mongodb nosql database mern" },
   { kind: "skill", title: "Async + WebSockets", hint: "Second Brain streams tagging progress live to React", href: "#second-brain", keywords: "async asyncio websockets realtime streaming concurrency" },
   { kind: "skill", title: "LLM evaluation", hint: "Baselines, a golden set, and a judge checked against humans", href: "#ai-support-agent", keywords: "evaluation eval metrics baseline judge spearman human golden set testing" },
   { kind: "skill", title: "Auth", hint: "DayLog: argon2, Google sign-in, hashed tokens, CSRF origin check", href: "#daylog", keywords: "auth authentication security argon2 oauth google csrf cookies sessions rate limiting" },
@@ -37,6 +36,7 @@ export const docs: Doc[] = [
   { kind: "skill", title: "Testing", hint: "pytest + Vitest in DayLog; regression test in matterbridge", href: "#daylog", keywords: "testing tests pytest vitest regression" },
   { kind: "skill", title: "Docker / deploy", hint: "DayLog: multi-stage Dockerfile on Render, Vercel rewrites", href: "#daylog", keywords: "docker deploy deployment devops render vercel aws cloud" },
 
+  { kind: "oss", title: "Islet #2", hint: "Clipboard history with automatic expiry", href: "#oss", keywords: "islet csharp c# windows clipboard history pr open source" },
   { kind: "oss", title: "matterbridge #656", hint: "fix: initialize thermostat running state for presets", href: "#oss", keywords: "matterbridge typescript thermostat fix pr open source" },
   { kind: "oss", title: "laya-guard #61", hint: "refactor(log): rename verdict log field to match the API", href: "#oss", keywords: "laya-guard python refactor log pr open source" },
 
