@@ -9,7 +9,7 @@ export function Bar({ pct, tone, delay = 0 }: { pct: number; tone: "accent" | "m
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-line">
       <motion.div
-        className={`h-full rounded-full ${tone === "accent" ? "bg-accent" : "bg-faint/60"}`}
+        className={`h-full rounded-full ${tone === "accent" ? "bg-[var(--pc,var(--accent))]" : "bg-faint/60"}`}
         initial={{ width: 0 }}
         whileInView={{ width: `${pct}%` }}
         viewport={{ once: true }}
@@ -32,7 +32,7 @@ export function SplitBar({ a, b }: { a: number; b: number }) {
         transition={{ duration: 0.9, ease }}
       />
       <motion.div
-        className="h-full bg-accent"
+        className="h-full bg-[var(--pc,var(--accent))]"
         initial={{ width: 0 }}
         whileInView={{ width: `${100 - pa}%` }}
         viewport={{ once: true }}

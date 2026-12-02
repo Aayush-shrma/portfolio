@@ -6,7 +6,7 @@ export const profile = {
   handle: "aayush",
   role: "Backend Python developer",
   status: "Open to SWE internships · 2027 batch",
-  location: "India · open to Bangalore / relocation",
+  location: "India · open to relocation",
   timezone: "Asia/Kolkata",
   email: "aayushsharma9851@gmail.com",
   resume: "/resume.pdf",
@@ -35,7 +35,6 @@ export const receipts: Receipt[] = [
   { id: "daylog-readme", kind: "source", label: "DayLog · README (architecture, key priority, auth)", href: "https://github.com/Aayush-shrma/daylog-v1" },
   { id: "drawzy-release", kind: "source", label: "Drawzy · v1.2.0 release (installers for Windows, macOS and Linux)", href: "https://github.com/Aayush-shrma/drawzy/releases/tag/v1.2.0" },
   { id: "drawzy-ci", kind: "source", label: "Drawzy · build.yml (CI that installs and launch-tests every build)", href: "https://github.com/Aayush-shrma/drawzy/blob/main/.github/workflows/build.yml" },
-  { id: "valor-bench", kind: "self", label: "Valorant Tracker · local benchmark, not published" },
   { id: "oss-prs", kind: "source", label: "GitHub · merged pull requests by Aayush-shrma", href: "https://github.com/search?q=author%3AAayush-shrma+is%3Apr+is%3Amerged&type=pullrequests" },
   { id: "leetcode", kind: "source", label: "LeetCode · profile Aayush9139 (snapshot at build time)", href: "https://leetcode.com/u/Aayush9139/" },
   { id: "github", kind: "source", label: "GitHub · contribution calendar (snapshot at build time)", href: "https://github.com/Aayush-shrma" },
@@ -50,13 +49,16 @@ export type Project = {
   year: string;
   stack: string[];
   links: { label: string; href: string }[];
+  /** this project's colour: badge, buttons, bars and hover glow */
+  color: string;
 };
 
-export const projects: Record<"agent" | "secondBrain" | "daylog" | "drawzy" | "valorant", Project> = {
+export const projects: Record<"agent" | "secondBrain" | "daylog" | "drawzy", Project> = {
   agent: {
     id: "ai-support-agent",
+    color: "#8ab4f8",
     name: "AI Support Agent",
-    tagline: "Classifies Apple support tweets, drafts grounded replies, and decides when a human should take over. Then I graded my own grader.",
+    tagline: "Classifies Apple support tweets, drafts grounded replies, and decides when a human should take over.",
     year: "2026",
     stack: ["Python", "Groq", "gpt-oss-20b", "ChromaDB", "pandas", "SciPy"],
     links: [
@@ -66,16 +68,18 @@ export const projects: Record<"agent" | "secondBrain" | "daylog" | "drawzy" | "v
   },
   secondBrain: {
     id: "second-brain",
+    color: "#4ade80",
     name: "Second Brain",
-    tagline: "A memory layer for my PC. It indexes files, screenshots, browser history and clipboard, then lets me search all of it in plain English. Nothing leaves the machine.",
+    tagline: "A memory layer for my PC: search files, screenshots, browser history and clipboard in plain English. Runs fully offline.",
     year: "2026",
     stack: ["FastAPI", "React", "SQLite FTS5", "ChromaDB", "Ollama", "sentence-transformers", "watchdog", "WebSockets"],
     links: [{ label: "GitHub", href: "https://github.com/Aayush-shrma/Second-brain" }],
   },
   daylog: {
     id: "daylog",
+    color: "#2dd4bf",
     name: "DayLog",
-    tagline: "Write a messy #100DaysOfCode log and get back tidy bullets, a tweet-ready draft, a streak and a heatmap. It's deployed and people can use it.",
+    tagline: "Turns a messy #100DaysOfCode log into tidy bullets, a tweet-ready draft, a streak and a heatmap. Live.",
     year: "2026",
     stack: ["FastAPI", "SQLAlchemy 2.0", "Postgres (Neon)", "React", "TypeScript", "Tailwind v4", "Gemini / Groq"],
     links: [
@@ -85,8 +89,9 @@ export const projects: Record<"agent" | "secondBrain" | "daylog" | "drawzy" | "v
   },
   drawzy: {
     id: "drawzy",
+    color: "#c084fc",
     name: "Drawzy",
-    tagline: "Press Ctrl+Shift+D and draw on anything on your screen, with Excalidraw-style tools. A desktop app for Windows, macOS and Linux that people download and install.",
+    tagline: "Press Ctrl+Shift+D and draw on anything on your screen with Excalidraw-style tools. Windows, macOS and Linux.",
     year: "2026",
     stack: ["JavaScript", "Electron", "Canvas", "Rough.js", "electron-builder", "GitHub Actions"],
     links: [
@@ -94,22 +99,23 @@ export const projects: Record<"agent" | "secondBrain" | "daylog" | "drawzy" | "v
       { label: "GitHub", href: "https://github.com/Aayush-shrma/drawzy" },
     ],
   },
-  valorant: {
-    id: "valorant-tracker",
-    name: "Valorant Tracker",
-    tagline: "A Flask + MongoDB stats tracker for me and my friends: match history, per-player stats, win rates.",
-    year: "2025",
-    stack: ["Flask", "MongoDB", "JavaScript", "REST", "MVC"],
-    links: [{ label: "GitHub", href: "https://github.com/Aayush-shrma/valorstat" }],
-  },
 };
 
 export const pullRequests = [
   {
+    repo: "Prathambist/Islet",
+    number: 2,
+    title: "Clipboard history with configurable automatic expiry",
+    summary: "~950 lines: clipboard history with retention you choose, DPAPI encryption, password-manager exclusion and 19 unit tests.",
+    lang: "C#",
+    merged: "2026-11-21",
+    href: "https://github.com/Prathambist/Islet/pull/2",
+  },
+  {
     repo: "Luligu/matterbridge",
     number: 656,
     title: "fix: initialize thermostat running state for presets",
-    summary: "The presets thermostat cluster left thermostatRunningState uninitialized, unlike the plain thermostat. I set all seven running-state flags to off at creation and added a regression test.",
+    summary: "The presets thermostat cluster left its running state uninitialised. Fixed it and added a regression test.",
     lang: "TypeScript",
     merged: "2026-10-19",
     href: "https://github.com/Luligu/matterbridge/pull/656",
@@ -118,7 +124,7 @@ export const pullRequests = [
     repo: "scs0209/laya-guard",
     number: 61,
     title: "refactor(log): name the verdict log field verdict_source, like the API",
-    summary: "Renamed the log field `via` to `verdict_source` to match the API, keeping a read fallback so old log entries still parse in the CLI and dashboard. Tests and CHANGELOG updated.",
+    summary: "Renamed a log field to match the API, keeping old log entries readable.",
     lang: "Python",
     merged: "2026-10-15",
     href: "https://github.com/scs0209/laya-guard/pull/61",
@@ -126,11 +132,12 @@ export const pullRequests = [
 ];
 
 export const stack = [
-  { group: "Languages", items: ["Python", "Java", "JavaScript", "TypeScript", "SQL"] },
+  { group: "Languages", items: ["Python", "JavaScript", "TypeScript", "SQL"] },
   { group: "Backend", items: ["FastAPI", "Django", "Flask", "Node.js", "Express", "REST", "WebSockets", "async"] },
   { group: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "SQLite FTS5", "ChromaDB", "SQLAlchemy"] },
   { group: "AI / LLM", items: ["RAG", "few-shot prompting", "embeddings", "LLM-as-judge", "Groq", "Ollama", "sentence-transformers"] },
-  { group: "Tools", items: ["Git", "Docker", "Postman", "AWS (EC2, S3, IAM, VPC)", "Vercel", "Render", "pytest", "React", "Tailwind"] },
+  { group: "Frontend", items: ["React", "Tailwind", "Electron"] },
+  { group: "Tools", items: ["Git", "Docker", "pytest", "GitHub Actions", "AWS", "Vercel", "Render"] },
 ];
 
 export const education = {
@@ -139,7 +146,8 @@ export const education = {
   when: "Expected 2027",
   detail: "CGPA 7.09 · Class 12: 81.25% · Class 10: 100%",
   certs: [
-    "NPTEL · Computer Networking (OSI, TCP/IP, routing, network security)",
+    "NPTEL · Introduction to Internet of Things (IIT Kharagpur) · Elite, 84%",
+    "NPTEL · Computer Networking",
     "AWS Fundamentals · EC2, S3, IAM, VPC",
   ],
 };

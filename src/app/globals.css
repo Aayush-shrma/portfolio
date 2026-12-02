@@ -100,6 +100,73 @@ body {
   );
 }
 
+/* Per-project colour. Each project sets --pc; light mode darkens it so text stays readable. */
+.pc-text {
+  color: var(--pc);
+}
+html:not(.dark) .pc-text {
+  color: color-mix(in oklab, var(--pc) 55%, black);
+}
+.pc-soft {
+  background-color: color-mix(in oklab, var(--pc) 14%, transparent);
+}
+.pc-border {
+  border-color: color-mix(in oklab, var(--pc) 45%, transparent);
+}
+.pc-hover-border:hover {
+  border-color: color-mix(in oklab, var(--pc) 45%, transparent);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Heatmap columns pop in left to right, once. CSS only, so it costs nothing after it plays. */
+@keyframes heatpop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.6);
+  }
+}
+.heat-in {
+  animation: heatpop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* One-time entrance for the hero. Pure CSS, so it plays on first paint without waiting for JavaScript. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Bouncy pop for the avatar and the social buttons. */
+@keyframes popin {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08) rotate(2deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+.popin {
+  animation: popin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
 @keyframes drift {
   0%,
   100% {

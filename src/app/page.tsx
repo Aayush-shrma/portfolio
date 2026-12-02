@@ -1,4 +1,5 @@
 import { Activity } from "@/components/activity";
+import { BackToTop } from "@/components/back-to-top";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
 import { RequestTrace } from "@/components/live";
@@ -12,7 +13,7 @@ const builtAt = new Date().toISOString().slice(0, 10);
 export default function Home() {
   return (
     <div className="dot-grid min-h-dvh">
-      <div className="mx-auto min-h-dvh max-w-3xl bg-bg sm:border-x sm:border-line">
+      <div className="mx-auto min-h-dvh max-w-3xl bg-bg sm:border-x lg:max-w-5xl sm:border-line">
         <Header />
         <main>
           <Hero />
@@ -49,7 +50,7 @@ export default function Home() {
 
         <footer className="border-t border-line">
           <div className="hatch h-6 border-b border-line" aria-hidden />
-          <div className="space-y-2 px-4 py-5 sm:px-6">
+          <div className="space-y-2 px-4 py-5 sm:px-6 lg:px-10">
             <RequestTrace builtAt={builtAt} />
             <p className="font-mono text-[11px] text-faint">
               © {new Date().getFullYear()} {profile.name}. Text, screenshots and resume are mine; the{" "}
@@ -59,13 +60,12 @@ export default function Home() {
               is MIT.
             </p>
             <p className="font-mono text-[11px] text-faint">
-              No cookies and no third-party trackers. Page views are counted anonymously with Vercel Web Analytics; the
-              only thing stored is your theme choice, in your own browser.
-              Avatar is fan art of Yato from <i>Noragami</i> (Adachitoka); rights belong to their owners.
+              No cookies or trackers. Avatar is fan art of Yato from <i>Noragami</i> (Adachitoka).
             </p>
           </div>
         </footer>
       </div>
+      <BackToTop />
     </div>
   );
 }

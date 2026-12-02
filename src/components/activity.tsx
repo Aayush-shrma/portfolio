@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useInView } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import activity from "@/data/activity.json";
 
@@ -36,6 +36,31 @@ export function Activity() {
   const weeks = useMemo(() => buildWeeks(source), [source]);
   const activeDays = weeks.flat().filter((d) => d.n > 0).length;
   const scroller = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(gridRef, { once: true, margin: "0px 0px -60px 0px" });
+
+  // built once per source, so hovering a day doesn't re-render all 371 squares
+  const grid = useMemo(
+    () =>
+      weeks.map((w, i) => (
+        <div
+          key={i}
+          className={`flex flex-col gap-[3px] ${inView ? "heat-in" : "opacity-0"}`}
+          style={{ animationDelay: `${i * 12}ms` }}
+        >
+          {w.map((d) => (
+            <span
+              key={d.date}
+              onMouseEnter={() => setHover(d)}
+              className="size-[10px] rounded-[2px] transition-colors duration-300"
+              style={{ background: `var(--heat-${level(d.n)})` }}
+              title={`${d.date}: ${d.lc} LeetCode, ${d.gh} GitHub`}
+            />
+          ))}
+        </div>
+      )),
+    [weeks, inView],
+  );
 
   // on narrow screens, start scrolled to the most recent weeks
   useEffect(() => {
@@ -83,27 +108,8 @@ export function Activity() {
               );
             })}
           </div>
-          <div className="flex gap-[3px]" onMouseLeave={() => setHover(null)}>
-            {weeks.map((w, i) => (
-              <motion.div
-                key={i}
-                className="flex flex-col gap-[3px]"
-                initial={{ opacity: 0, y: 6, scale: 0.6 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, delay: i * 0.014 }}
-              >
-                {w.map((d) => (
-                  <span
-                    key={d.date}
-                    onMouseEnter={() => setHover(d)}
-                    className="size-[10px] rounded-[2px] transition-colors duration-300"
-                    style={{ background: `var(--heat-${level(d.n)})` }}
-                    title={`${d.date}: ${d.lc} LeetCode, ${d.gh} GitHub`}
-                  />
-                ))}
-              </motion.div>
-            ))}
+          <div ref={gridRef} className="flex gap-[3px]" onMouseLeave={() => setHover(null)}>
+            {grid}
           </div>
         </div>
       </div>
