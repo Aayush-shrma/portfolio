@@ -53,32 +53,66 @@
 
   /* ---------- first-load intro ---------- */
   const intro = $("#intro");
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   let handedOff = false;
+  // show the page underneath; the page rocket stays hidden until the intro rocket has left
   function handOff() {
     if (handedOff) return;
     handedOff = true;
     document.body.classList.remove("booting");
     document.body.classList.add("ready");
-    $("#rocket").classList.add("arrive");
     $$(".rv").forEach((el) => revealer.observe(el)); // start reveals only once the page is visible
+  }
+  function arrive() {
+    handOff();
+    document.body.classList.remove("flying");
+    $("#rocket").classList.add("arrive");
   }
 
   const seen = sessionStorage.getItem("introSeen");
   const forced = new URLSearchParams(location.search).has("intro");
   if (reduce || (seen && !forced)) {
     intro.remove();
-    handOff();
+    arrive();
   } else {
     runIntro();
   }
 
-  function runIntro() {
+  async function runIntro() {
     sessionStorage.setItem("introSeen", "1");
+    document.body.classList.add("flying");
     const r = rng(3);
-    intro.querySelector(".intro-stars").innerHTML = Array.from({ length: 90 }, () =>
+    intro.querySelector(".intro-stars").innerHTML = Array.from({ length: 70 }, () =>
       `<i style="left:${r() * 100}%;top:${r() * 100}%;animation-delay:${(r() * 2.4).toFixed(2)}s;opacity:${0.3 + r() * 0.7}"></i>`).join("");
-    intro.querySelector(".intro-rocket").append($("#rocket svg").cloneNode(true));
+    const rocketBox = intro.querySelector(".intro-rocket");
+    rocketBox.append($("#rocket svg").cloneNode(true));
     const count = $("#count"), smokeBox = intro.querySelector(".intro-smoke");
+    let done = false, flightRaf = 0;
+    const timers = [];
+
+    const finish = () => {
+      if (done) return;
+      done = true;
+      timers.forEach(clearTimeout);
+      cancelAnimationFrame(flightRaf);
+      removeEventListener("keydown", skip);
+      intro.remove();
+      arrive();
+    };
+    // skipping: let the curtain rise on its own, then hand over
+    function skip() {
+      if (done) return;
+      timers.forEach(clearTimeout);
+      cancelAnimationFrame(flightRaf);
+      handOff();
+      intro.style.clipPath = "";
+      intro.classList.add("lift");
+      timers.push(setTimeout(finish, 1300));
+    }
+    intro.addEventListener("click", skip, { once: true });
+    addEventListener("keydown", skip);
+    timers.push(setTimeout(finish, 12000)); // safety net, e.g. a background tab where frames never run
+
     const show = (text, cls = "") => {
       count.className = "";
       void count.offsetWidth; // restart the pop
@@ -93,24 +127,47 @@
         smokeBox.append(el);
       }
     };
-    const timers = [
-      setTimeout(() => show("3"), 0),
-      setTimeout(() => show("2"), 700),
-      setTimeout(() => { show("1"); intro.classList.add("ignite"); billow(8, 160); }, 1400),
-      setTimeout(() => { show("Liftoff!", "go"); intro.classList.add("liftoff"); billow(18, 420); }, 2100),
-      setTimeout(() => intro.classList.add("lift"), 2350), // curtain follows the rocket up
-      setTimeout(handOff, 2650),
-      setTimeout(() => intro.remove(), 3800),
-    ];
-    const skip = () => {
-      timers.forEach(clearTimeout);
-      intro.classList.add("lift");
+
+    // wait for the display font (capped) so the digits don't swap typeface mid-count,
+    // and give the page's one-off layout work a moment to finish before anything moves
+    await Promise.race([document.fonts ? document.fonts.load('900 120px "Fraunces"') : null, wait(1500)]).catch(() => {});
+    await wait(150);
+    if (done || intro.classList.contains("lift")) return;
+
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    at(0, () => show("3"));
+    at(800, () => show("2"));
+    at(1600, () => { show("1"); intro.classList.add("ignite"); billow(8, 160); });
+    at(2400, () => { show("Liftoff!", "go"); intro.classList.add("liftoff"); billow(18, 420); fly(); });
+
+    // the rocket climbs and the curtain's edge stays locked just under its tail,
+    // so the page is uncovered right behind it
+    function fly() {
       handOff();
-      setTimeout(() => intro.remove(), 1400);
-      removeEventListener("keydown", skip);
-    };
-    intro.addEventListener("click", skip, { once: true });
-    addEventListener("keydown", skip);
+      const start = rocketBox.getBoundingClientRect();
+      const dist = start.bottom + 160; // until the tail is well past the top
+      const cx = start.left + start.width / 2;
+      const t0 = performance.now(), dur = 1500;
+      let lastTrail = 0;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        const y = -dist * (k * k * (0.6 + 0.4 * k)); // eases in but moves from the first frame
+        rocketBox.style.transform = `translateY(${y}px)`;
+        intro.style.clipPath = `inset(0 0 ${Math.max(0, -y)}px 0)`;
+        const tail = start.bottom + y;
+        if (now - lastTrail > 45 && tail > -40) {
+          lastTrail = now;
+          const p = document.createElement("i");
+          p.className = "trail";
+          p.style.cssText = `left:${cx + (Math.random() - 0.5) * 16}px;top:${tail + 10}px`;
+          p.addEventListener("animationend", () => p.remove());
+          intro.append(p);
+        }
+        if (k < 1) flightRaf = requestAnimationFrame(step);
+        else finish();
+      };
+      flightRaf = requestAnimationFrame(step);
+    }
   }
 
   /* ---------- shooting stars, now and then ---------- */

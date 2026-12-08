@@ -18,7 +18,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; overflow-x: clip; }
+html { scroll-behavior: smooth; overflow-x: clip; scrollbar-gutter: stable; }
 body {
   margin: 0;
   background:
@@ -78,16 +78,17 @@ mark {
 .intro-label { position: absolute; top: 12vh; margin: 0; font: 700 12px/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
 .intro-count { position: absolute; top: 22vh; font: 900 clamp(7rem, 22vw, 14rem)/1 var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144, "WONK" 1; color: var(--sun); }
 .intro-count span { display: inline-block; }
-.intro-count span.pop { animation: pop .7s var(--ease); }
+.intro-count span.pop { animation: pop .45s var(--ease); }
 .intro-count span.go { color: var(--coral); font-size: .45em; letter-spacing: -.02em; }
-@keyframes pop { from { transform: scale(2.2); opacity: 0; filter: blur(8px); } }
+@keyframes pop { from { transform: scale(1.7); opacity: 0; } }
 .intro-pad { position: absolute; bottom: 10vh; left: 50%; width: 0; }
 .intro-rocket { position: absolute; bottom: 30px; left: -33px; width: 66px; height: 132px; }
 .intro-rocket svg { width: 100%; height: 100%; overflow: visible; }
 .intro-rocket .flame { transform-origin: 30px 92px; transform: scaleY(0); }
 #intro.ignite .intro-rocket { animation: shake .08s linear infinite; }
 #intro.ignite .intro-rocket .flame { animation: flicker .1s steps(2) infinite alternate; }
-#intro.liftoff .intro-rocket { animation: none; transform: translateY(-130vh); transition: transform 1.25s cubic-bezier(.55, 0, .9, .4); }
+#intro.liftoff .intro-rocket { animation: none; will-change: transform; } /* script.js flies it */
+#intro .trail { position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: var(--fg); animation: billow 1.1s ease-out forwards; --dx: 0px; --dy: 30px; --s: 2.2; }
 #intro.liftoff .intro-rocket .flame { animation: flicker .06s steps(2) infinite alternate; scale: 1 1.8; }
 @keyframes shake { 25% { transform: translate(-1.5px, 1px); } 75% { transform: translate(1.5px, -1px); } }
 .intro-deck { position: absolute; bottom: 0; left: -110px; width: 220px; height: 30px; background: repeating-linear-gradient(45deg, var(--sun) 0 12px, var(--bg) 12px 24px); border-top: 5px solid var(--fg); }
@@ -122,7 +123,8 @@ mark {
   transform-origin: 50% 50%;
   will-change: transform;
 }
-body.booting #rocket { visibility: hidden; }
+body.booting #rocket, body.flying #rocket { visibility: hidden; }
+body.flying::after { display: none; } /* skip the full-screen grain blend while the intro animates */
 #rocket svg { display: block; overflow: visible; }
 #rocket.arrive svg { animation: arrive 1.1s var(--ease); }
 @keyframes arrive { from { transform: translateY(-70vh); } }
