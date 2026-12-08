@@ -76,11 +76,6 @@ mark {
 .intro-stars { position: absolute; inset: 0; }
 .intro-stars i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--fg); animation: twinkle 2.4s ease-in-out infinite; }
 .intro-label { position: absolute; top: 12vh; margin: 0; font: 700 12px/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
-.intro-count { position: absolute; top: 22vh; font: 900 clamp(7rem, 22vw, 14rem)/1 var(--serif); font-variation-settings: "SOFT" 100, "opsz" 144, "WONK" 1; color: var(--sun); }
-.intro-count span { display: inline-block; }
-.intro-count span.pop { animation: pop .45s var(--ease); }
-.intro-count span.go { color: var(--coral); font-size: .45em; letter-spacing: -.02em; }
-@keyframes pop { from { transform: scale(1.7); opacity: 0; } }
 .intro-pad { position: absolute; bottom: 10vh; left: 50%; width: 0; }
 .intro-rocket { position: absolute; bottom: 30px; left: -33px; width: 66px; height: 132px; }
 .intro-rocket svg { width: 100%; height: 100%; overflow: visible; }
@@ -374,6 +369,25 @@ kbd { font: 700 .8em var(--mono); border: 1.5px solid var(--fg); border-bottom-w
 .foot { position: relative; z-index: 2; max-width: var(--w); margin: 0 auto; padding: 2rem 1.25rem 3rem; font: 400 11px/1.6 var(--mono); color: var(--muted); }
 
 /* ---------- smaller screens ---------- */
+/* ---------- cursor: a little coral dart, sun-yellow over links, with a trailing ring ---------- */
+.custom-cursor, .custom-cursor body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 3 L24 11 L14.5 14.5 L11 24 Z' fill='%23ff6b4a' stroke='%23120f2e' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M3 3 L14.5 14.5' stroke='%23f6ecd9' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 3 3, auto; }
+.custom-cursor :is(a, button, [role=button], #rocket, label) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 3 L24 11 L14.5 14.5 L11 24 Z' fill='%23ffc53d' stroke='%23120f2e' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M3 3 L14.5 14.5' stroke='%23f6ecd9' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 3 3, pointer; }
+#cursor { position: fixed; left: 0; top: 0; z-index: 400; width: 34px; height: 34px; margin: -17px 0 0 -17px; pointer-events: none; opacity: 0; }
+#cursor::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--lilac); box-shadow: 0 0 14px color-mix(in srgb, var(--lilac) 55%, transparent); transition: scale .3s var(--ease), border-color .2s, background .2s; }
+#cursor.on { opacity: 1; }
+#cursor.hot::before { scale: 1.6; border-color: var(--sun); background: color-mix(in srgb, var(--sun) 12%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--sun) 50%, transparent); }
+#cursor.down::before { scale: .7; }
+
+/* ---------- resume viewer ---------- */
+#resume { width: min(920px, 94vw); height: 92vh; padding: 0; border: 1.5px solid var(--line); border-radius: 18px; background: var(--bg-2); color: var(--fg); overflow: hidden; }
+#resume[open] { display: flex; flex-direction: column; animation: rise .35s var(--ease); }
+#resume::backdrop { background: rgba(10, 8, 30, .72); backdrop-filter: blur(4px); }
+.resume-bar { display: flex; align-items: center; gap: .6rem; padding: .7rem .8rem .7rem 1.2rem; border-bottom: 1px solid var(--line); }
+.resume-bar span { margin-right: auto; font: 700 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.resume-bar .btn { padding: .7rem 1rem; background: none; color: var(--fg); cursor: inherit; }
+#resume iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+
 @media (max-width: 960px) {
   .highlights { grid-template-columns: repeat(2, 1fr); }
   .skills { grid-template-columns: repeat(2, 1fr); }
