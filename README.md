@@ -1,18 +1,18 @@
 # aayushshrma.me
 
-My portfolio. Every number on the page cites its source: hover a `[n]` to see where it came from.
+My portfolio, drawn as a night-sky risograph poster: a rocket flies the page as you scroll and lands at Contact.
 
-**Stack:** Next.js 15 (static), Tailwind CSS v4, Motion, Lenis.
+**Stack:** plain HTML, CSS and JavaScript. No build step, no dependencies.
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run activity   # refresh LeetCode + GitHub heatmap snapshot (also runs before every build)
-npm run build
+python -m http.server 5507   # then open http://localhost:5507
 ```
 
-- Content and receipts (sources): `src/data/content.ts`
-- Activity snapshot: `scripts/fetch-activity.mjs` → `src/data/activity.json`
-- Security headers (CSP, HSTS, etc.): `next.config.ts`
+- Page and all the words: `index.html`
+- Look and animations: `style.css`
+- Intro, scroll reveals and the rocket's flight path: `script.js`
+- Hosting and security headers (CSP, HSTS, etc.): `vercel.json`
+
+Add `?intro` to the URL to replay the launch intro (it plays once per browser tab).
 
 Code is MIT; written content, screenshots, resume and avatar are not. See [LICENSE](LICENSE).

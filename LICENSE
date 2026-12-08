@@ -23,7 +23,7 @@ SOFTWARE.
 ---
 
 The MIT license above covers the source code only. The written content,
-project screenshots, resume (public/resume.pdf) and personal data in
-src/data/ are (c) Aayush Sharma, all rights reserved. The avatar image
-(public/avatar.webp, public/og-avatar.jpg) is fan art of Yato from Noragami
+project screenshots, resume (resume.pdf) and personal details in
+index.html are (c) Aayush Sharma, all rights reserved. The avatar image
+(assets/avatar.webp, assets/og-avatar.jpg) is fan art of Yato from Noragami
 (Adachitoka). Rights belong to their owners; it is not licensed for reuse.

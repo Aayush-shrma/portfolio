@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aayush Sharma · Backend Python Developer</title>
+  <meta name="description" content="Backend Python developer building APIs, async pipelines and LLM apps, and measuring whether they actually work. SWE intern, 2027 batch.">
+  <link rel="canonical" href="https://aayushshrma.me/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aayushshrma.me/">
+  <meta property="og:title" content="Aayush Sharma · Backend Python Developer">
+  <meta property="og:description" content="Backend Python developer building APIs, async pipelines and LLM apps, and measuring whether they actually work. SWE intern, 2027 batch.">
+  <meta property="og:image" content="https://aayushshrma.me/assets/og-avatar.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@Aayush9139">
+  <meta name="theme-color" content="#120f2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="booting">
+  <!-- first-load intro: countdown, liftoff, then the curtain follows the rocket up -->
+  <div id="intro" aria-hidden="true">
+    <div class="intro-stars"></div>
+    <p class="intro-label">Mission AS-21 · Pre-launch checks</p>
+    <div class="intro-count"><span id="count">3</span></div>
+    <div class="intro-pad">
+      <div class="intro-rocket"></div>
+      <div class="intro-smoke"></div>
+      <div class="intro-deck"></div>
+    </div>
+    <p class="intro-skip">Click or press any key to skip</p>
+  </div>
+
+  <a class="skip" href="#log">Skip to projects</a>
+
+  <!-- decorative layers: star field, flight path, rocket -->
+  <div id="sky" aria-hidden="true"></div>
+  <svg id="flight" aria-hidden="true">
+    <path id="route" class="route" d=""/>
+    <path id="flown" class="flown" d=""/>
+  </svg>
+  <div id="smoke" aria-hidden="true"></div>
+  <button id="rocket" type="button" aria-label="Rocket: click for a boost">
+    <svg viewBox="0 0 60 120" width="44" height="88" aria-hidden="true">
+      <g class="flame">
+        <path d="M21 92 Q30 130 39 92 Z" fill="var(--sun)"/>
+        <path d="M25 92 Q30 115 35 92 Z" fill="var(--coral)"/>
+      </g>
+      <path d="M12 70 L2 96 L18 88 Z" fill="var(--coral)" stroke="var(--bg)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M48 70 L58 96 L42 88 Z" fill="var(--coral)" stroke="var(--bg)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M30 4 C46 20 48 50 44 90 L16 90 C12 50 14 20 30 4 Z" fill="var(--fg)" stroke="var(--bg)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M30 4 C38 12 42 20 44 28 L16 28 C18 20 22 12 30 4 Z" fill="var(--coral)" stroke="var(--bg)" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="30" cy="46" r="8" fill="var(--lilac)" stroke="var(--bg)" stroke-width="2.5"/>
+      <circle cx="27" cy="43" r="2.5" fill="var(--fg)"/>
+      <path d="M17 76 H43" stroke="var(--bg)" stroke-width="2" stroke-dasharray="3 3"/>
+      <path d="M30 90 V100" stroke="var(--bg)" stroke-width="3"/>
+    </svg>
+  </button>
+
+  <header class="topbar">
+    <a class="mark" href="#top">A·S</a>
+    <nav aria-label="Sections">
+      <a href="#log">Projects</a>
+      <a href="#docked">Open source</a>
+      <a href="#skills">Skills</a>
+      <a href="#school">Education</a>
+      <a href="#ground" class="cta">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 00 · HERO -->
+    <section class="hero stage" id="launch">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="status hi" data-hi="1"><span class="pulse"></span> Available now · SWE internships · 2027 batch</p>
+          <h1 class="title" aria-label="Aayush Sharma">
+            <span class="line"><span class="word" data-text="Aayush">Aayush</span></span>
+            <span class="line"><span class="word" data-text="Sharma">Sharma</span></span>
+          </h1>
+          <p class="lede hi" data-hi="2">
+            Backend <mark>Python developer</mark>. I build APIs, data pipelines and LLM tools,
+            ship them, and write the tests that prove they work.
+          </p>
+          <dl class="telemetry hi" data-hi="3">
+            <div><dt>Degree</dt><dd>B.Tech CSE · Parul University</dd></div>
+            <div><dt>Base</dt><dd>India · open to relocation</dd></div>
+            <div><dt>Local time</dt><dd id="clock">--:--</dd></div>
+          </dl>
+          <p class="hero-cta hi" data-hi="4">
+            <a class="btn primary" href="#log">See my projects ↓</a>
+            <a class="btn" href="resume.pdf" target="_blank">Resume (PDF)</a>
+          </p>
+        </div>
+
+        <div class="hero-art hi" data-hi="2" aria-hidden="true">
+          <div class="planet bg-planet"><span class="shade"></span></div>
+          <div class="orbit"><span class="sat"></span></div>
+          <div class="porthole"><img src="assets/avatar.webp" alt="" width="320" height="320"></div>
+          <svg class="stamp" viewBox="0 0 200 200">
+            <defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+            <circle cx="100" cy="100" r="96" class="stamp-bg"/>
+            <text><textPath href="#circ">OPEN TO WORK ✦ SWE INTERN ✦ 2027 BATCH ✦</textPath></text>
+            <text x="100" y="114" text-anchor="middle" class="stamp-star">✦</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- highlights -->
+      <ul class="highlights" aria-label="Highlights">
+        <li class="rv" style="--c: var(--mint)"><strong data-count="92.1" data-suffix="%">92.1%</strong><span>intent accuracy on my AI support agent (baseline 55.2%)</span></li>
+        <li class="rv" style="--c: var(--sun)"><strong data-count="3">3</strong><span>open-source PRs merged, incl. Matterbridge (1k+ ★)</span></li>
+        <li class="rv" style="--c: var(--pink)"><strong data-count="148">148</strong><span>passing tests behind DayLog, live in production</span></li>
+        <li class="rv" style="--c: var(--lilac)"><strong data-count="157">157</strong><span>LeetCode problems solved, 13 of them hard</span></li>
+      </ul>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Python ✦ FastAPI ✦ PostgreSQL ✦ RAG ✦ React ✦ Docker ✦ ChromaDB ✦ WebSockets ✦ TypeScript ✦ Electron ✦ pytest ✦ </span>
+        <span>Python ✦ FastAPI ✦ PostgreSQL ✦ RAG ✦ React ✦ Docker ✦ ChromaDB ✦ WebSockets ✦ TypeScript ✦ Electron ✦ pytest ✦ </span>
+      </div>
+    </div>
+
+    <!-- 01 · PROJECTS -->
+    <section class="stage" id="log">
+      <header class="stage-head rv">
+        <span class="stage-no">01</span>
+        <h2>Projects</h2>
+        <p>Mission log: four things I built and shipped.</p>
+      </header>
+
+      <article class="world rv" style="--c: var(--mint)">
+        <div class="shot chart-shot" aria-label="Bar chart: 92.1% accuracy versus 55.2% baseline">
+          <div class="win-bar"><i></i><i></i><i></i><span>report.md · results</span></div>
+          <div class="bars">
+            <div class="bar"><b style="--h: 92.1%"></b><span>Agent<br><em>92.1%</em></span></div>
+            <div class="bar dim"><b style="--h: 55.2%"></b><span>Baseline<br><em>55.2%</em></span></div>
+          </div>
+        </div>
+        <div class="world-body">
+          <p class="cat"><span class="dot"></span>AS-01 · 2026 · Python · AI</p>
+          <h3>AI Support Agent</h3>
+          <p class="tag">Reads Apple support tweets, drafts grounded replies, and knows when to hand over to a human.</p>
+          <ul>
+            <li>Classifies 6 intents at <mark>92.1% accuracy</mark> against a 55.2% baseline.</li>
+            <li>Replies grounded in 239 hand-labeled real support answers (RAG).</li>
+            <li>Sends billing, account and safety issues to people; the LLM judge was checked against human ratings.</li>
+          </ul>
+          <p class="chips"><span>Python</span><span>Groq</span><span>ChromaDB</span><span>pandas</span><span>SciPy</span></p>
+          <p class="links">
+            <a href="https://github.com/Aayush-shrma/AI-support-agent" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href="https://github.com/Aayush-shrma/AI-support-agent/blob/main/report.md" target="_blank" rel="noreferrer">Report ↗</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="world flip rv" style="--c: var(--sun)">
+        <a class="shot" href="https://daylog-v1.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open DayLog live">
+          <div class="win-bar"><i></i><i></i><i></i><span>daylog-v1.vercel.app</span></div>
+          <img src="assets/daylog.webp" alt="DayLog dashboard with a streak heatmap" loading="lazy" width="1802" height="905">
+        </a>
+        <div class="world-body">
+          <p class="cat"><span class="dot"></span>AS-02 · 2026 · Full-stack · Live</p>
+          <h3>DayLog</h3>
+          <p class="tag">Turns a messy #100DaysOfCode log into tidy bullets, a tweet-ready draft, a streak and a heatmap.</p>
+          <ul>
+            <li><mark>148 passing tests</mark>; Docker image on Render, frontend on Vercel.</li>
+            <li>Auth from scratch: argon2, email verification, Google OAuth, CSRF checks, rate limits.</li>
+            <li>Bring-your-own-key mode: your LLM key never touches the server.</li>
+          </ul>
+          <p class="chips"><span>FastAPI</span><span>SQLAlchemy 2.0</span><span>Postgres</span><span>React</span><span>TypeScript</span></p>
+          <p class="links">
+            <a href="https://daylog-v1.vercel.app/" target="_blank" rel="noreferrer">Live ↗</a>
+            <a href="https://github.com/Aayush-shrma/daylog-v1" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="world rv" style="--c: var(--pink)">
+        <a class="shot" href="https://github.com/Aayush-shrma/Second-brain" target="_blank" rel="noreferrer" aria-label="Open Second Brain on GitHub">
+          <div class="win-bar"><i></i><i></i><i></i><span>localhost · second brain</span></div>
+          <img src="assets/second-brain.webp" alt="Second Brain search dashboard" loading="lazy" width="1913" height="964">
+        </a>
+        <div class="world-body">
+          <p class="cat"><span class="dot"></span>AS-03 · 2026 · AI · Runs offline</p>
+          <h3>Second Brain</h3>
+          <p class="tag">A memory for my PC: find files, screenshots, browser history and clipboard by describing them.</p>
+          <ul>
+            <li><mark>10,000+ items</mark> indexed locally, including images through OCR and vision captions.</li>
+            <li>Hybrid search: vector similarity plus full-text, re-ranked by recency.</li>
+            <li>Auto-tagging streams live to the dashboard over WebSockets.</li>
+          </ul>
+          <p class="chips"><span>FastAPI</span><span>React</span><span>SQLite FTS5</span><span>ChromaDB</span><span>Ollama</span></p>
+          <p class="links">
+            <a href="https://github.com/Aayush-shrma/Second-brain" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="world flip rv" style="--c: var(--coral)">
+        <a class="shot" href="https://github.com/Aayush-shrma/drawzy/releases/latest" target="_blank" rel="noreferrer" aria-label="Download Drawzy">
+          <div class="win-bar"><i></i><i></i><i></i><span>drawzy · ctrl+shift+d</span></div>
+          <img src="assets/drawzy.webp" alt="Drawzy sketches drawn over a desktop" loading="lazy" width="1600" height="900">
+        </a>
+        <div class="world-body">
+          <p class="cat"><span class="dot"></span>AS-04 · 2026 · Desktop app</p>
+          <h3>Drawzy</h3>
+          <p class="tag">Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> and sketch over anything on your screen, Excalidraw style.</p>
+          <ul>
+            <li><mark>4 releases</mark> for Windows, macOS and Linux, plus a Chrome extension.</li>
+            <li>Installers built and launch-tested by GitHub Actions.</li>
+            <li>Click-through overlays, Wayland shortcuts, macOS full-screen spaces.</li>
+          </ul>
+          <p class="chips"><span>JavaScript</span><span>Electron</span><span>Canvas</span><span>Rough.js</span></p>
+          <p class="links">
+            <a href="https://github.com/Aayush-shrma/drawzy/releases/latest" target="_blank" rel="noreferrer">Download ↗</a>
+            <a href="https://github.com/Aayush-shrma/drawzy" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 02 · OPEN SOURCE -->
+    <section class="stage" id="docked">
+      <header class="stage-head rv">
+        <span class="stage-no">02</span>
+        <h2>Open source</h2>
+        <p>Docked: pull requests merged into other people's projects.</p>
+      </header>
+
+      <ol class="docks">
+        <li class="rv">
+          <span class="dock-date">Nov 2026</span>
+          <div>
+            <h3><a href="https://github.com/Prathambist/Islet/pull/2" target="_blank" rel="noreferrer">Islet #2 ↗</a> <span class="lang">C#</span></h3>
+            <p>Clipboard history with automatic expiry, DPAPI encryption, password-manager exclusion and 19 unit tests. About 950 lines.</p>
+          </div>
+        </li>
+        <li class="rv">
+          <span class="dock-date">Oct 2026</span>
+          <div>
+            <h3><a href="https://github.com/Luligu/matterbridge/pull/656" target="_blank" rel="noreferrer">Matterbridge #656 ↗</a> <span class="lang">TypeScript · 1k+ ★</span></h3>
+            <p>Thermostat presets left their running state uninitialised. Fixed it and added a regression test.</p>
+          </div>
+        </li>
+        <li class="rv">
+          <span class="dock-date">Oct 2026</span>
+          <div>
+            <h3><a href="https://github.com/scs0209/laya-guard/pull/61" target="_blank" rel="noreferrer">laya-guard #61 ↗</a> <span class="lang">Python</span></h3>
+            <p>Renamed the verdict log field to match the API, keeping old log entries readable.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 03 · SKILLS -->
+    <section class="stage" id="skills">
+      <header class="stage-head rv">
+        <span class="stage-no">03</span>
+        <h2>Skills</h2>
+        <p>What I work with, grouped by job.</p>
+      </header>
+      <p class="legend rv"><span class="chip core">Filled</span> = what I use most and ship with &nbsp; <span class="chip">Outline</span> = used in projects</p>
+      <div class="skills">
+        <div class="skill rv" style="--c: var(--coral)">
+          <h3><span>⌘</span> Languages</h3>
+          <p><span class="chip core">Python</span><span class="chip core">TypeScript</span><span class="chip">JavaScript</span><span class="chip">SQL</span></p>
+        </div>
+        <div class="skill rv" style="--c: var(--sun)">
+          <h3><span>⚙</span> Backend</h3>
+          <p><span class="chip core">FastAPI</span><span class="chip core">REST APIs</span><span class="chip">Django</span><span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">WebSockets</span><span class="chip">async</span><span class="chip">OAuth 2.0</span></p>
+        </div>
+        <div class="skill rv" style="--c: var(--mint)">
+          <h3><span>▤</span> Databases</h3>
+          <p><span class="chip core">PostgreSQL</span><span class="chip core">SQLAlchemy</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">SQLite FTS5</span><span class="chip">ChromaDB</span></p>
+        </div>
+        <div class="skill rv" style="--c: var(--pink)">
+          <h3><span>✦</span> AI &amp; LLMs</h3>
+          <p><span class="chip core">RAG</span><span class="chip core">Embeddings</span><span class="chip">Semantic search</span><span class="chip">Few-shot prompting</span><span class="chip">LLM evaluation</span><span class="chip">Groq</span><span class="chip">Gemini</span><span class="chip">Ollama</span></p>
+        </div>
+        <div class="skill rv" style="--c: var(--lilac)">
+          <h3><span>◐</span> Frontend &amp; desktop</h3>
+          <p><span class="chip core">React</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">Bootstrap</span><span class="chip">Electron</span></p>
+        </div>
+        <div class="skill rv" style="--c: var(--fg)">
+          <h3><span>⚒</span> Testing &amp; DevOps</h3>
+          <p><span class="chip core">pytest</span><span class="chip core">Docker</span><span class="chip core">Git</span><span class="chip">GitHub Actions</span><span class="chip">Vitest</span><span class="chip">AWS</span><span class="chip">Vercel</span><span class="chip">Render</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · EDUCATION -->
+    <section class="stage" id="school">
+      <header class="stage-head rv">
+        <span class="stage-no">04</span>
+        <h2>Education</h2>
+        <p>Flight school: where the training happens.</p>
+      </header>
+      <div class="school">
+        <div class="ticket rv">
+          <p class="cat">Boarding pass · Gate CSE · Class of 2027</p>
+          <h3>B.Tech, Computer Science &amp; Engineering</h3>
+          <p>Parul University · expected 2027</p>
+          <dl>
+            <div><dt>CGPA</dt><dd>7.09</dd></div>
+            <div><dt>Class 12</dt><dd>81.25%</dd></div>
+            <div><dt>Class 10</dt><dd>100%</dd></div>
+          </dl>
+        </div>
+        <ul class="badges">
+          <li class="rv"><strong>Elite</strong> NPTEL Intro to IoT, IIT Kharagpur <span>84% score</span></li>
+          <li class="rv"><strong>NPTEL</strong> Computer Networking</li>
+          <li class="rv"><strong>AWS</strong> Fundamentals <span>EC2 · S3 · IAM · VPC</span></li>
+          <li class="rv"><strong>157</strong> LeetCode problems <span>81 easy · 63 medium · 13 hard</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 · CONTACT -->
+    <section class="stage ground" id="ground">
+      <header class="stage-head rv">
+        <span class="stage-no">05</span>
+        <h2>Contact</h2>
+        <p>Ground control: the landing zone. Say hello.</p>
+      </header>
+      <p class="big-mail rv"><a href="mailto:aayushsharma9851@gmail.com">aayushsharma9851@gmail.com</a></p>
+      <ul class="channels rv">
+        <li><a href="https://github.com/Aayush-shrma" target="_blank" rel="noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/aayush-sharma-11374b411/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        <li><a href="https://leetcode.com/u/Aayush9139/" target="_blank" rel="noreferrer">LeetCode</a></li>
+        <li><a href="https://x.com/Aayush9139" target="_blank" rel="noreferrer">X</a></li>
+        <li><a href="resume.pdf" target="_blank">Resume (PDF)</a></li>
+      </ul>
+      <div class="pad" aria-hidden="true"><span>Landing pad</span></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© <span id="year"></span> Aayush Sharma · Hand-set in HTML, CSS and a little JavaScript · No cookies · Avatar: fan art of Yato from <i>Noragami</i>.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
