@@ -122,14 +122,16 @@
       }
     };
 
-    // give the page's one-off layout work a moment to finish before anything moves
-    await wait(150);
+    // let the page finish loading (fonts, images, first layout) so no frames drop mid-flight; capped
+    const loaded = document.readyState === "complete" ? null : new Promise((r) => addEventListener("load", r, { once: true }));
+    await Promise.race([Promise.all([loaded, document.fonts && document.fonts.ready]), wait(2500)]).catch(() => {});
+    await wait(250);
     if (done || intro.classList.contains("lift")) return;
 
     // a short ignition rumble, then straight up
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
     at(0, () => { intro.classList.add("ignite"); billow(8, 160); });
-    at(550, () => { intro.classList.add("liftoff"); billow(18, 420); fly(); });
+    at(700, () => { intro.classList.add("liftoff"); billow(18, 420); fly(); });
 
     // the rocket climbs and the curtain's edge stays locked just under its tail,
     // so the page is uncovered right behind it
@@ -138,10 +140,12 @@
       const start = rocketBox.getBoundingClientRect();
       const dist = start.bottom + 160; // until the tail is well past the top
       const cx = start.left + start.width / 2;
-      const t0 = performance.now(), dur = 1500;
-      let lastTrail = 0;
+      const dur = 1500;
+      let lastTrail = 0, t = 0, prev = performance.now();
       const step = (now) => {
-        const k = Math.min(1, (now - t0) / dur);
+        t += Math.max(0, Math.min(now - prev, 34)); // a stalled frame slows the climb instead of teleporting the rocket away
+        prev = now;
+        const k = Math.min(1, t / dur);
         const y = -dist * (k * k * (0.6 + 0.4 * k)); // eases in but moves from the first frame
         rocketBox.style.transform = `translateY(${y}px)`;
         intro.style.clipPath = `inset(0 0 ${Math.max(0, -y)}px 0)`;
