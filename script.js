@@ -86,7 +86,7 @@
       `<i style="left:${r() * 100}%;top:${r() * 100}%;animation-delay:${(r() * 2.4).toFixed(2)}s;opacity:${0.3 + r() * 0.7}"></i>`).join("");
     const rocketBox = intro.querySelector(".intro-rocket");
     rocketBox.append($("#rocket svg").cloneNode(true));
-    const count = $("#count"), smokeBox = intro.querySelector(".intro-smoke");
+    const smokeBox = intro.querySelector(".intro-smoke");
     let done = false, flightRaf = 0;
     const timers = [];
 
@@ -113,12 +113,6 @@
     addEventListener("keydown", skip);
     timers.push(setTimeout(finish, 12000)); // safety net, e.g. a background tab where frames never run
 
-    const show = (text, cls = "") => {
-      count.className = "";
-      void count.offsetWidth; // restart the pop
-      count.textContent = text;
-      count.className = "pop " + cls;
-    };
     const billow = (n, spread) => {
       for (let i = 0; i < n; i++) {
         const el = document.createElement("i");
@@ -128,17 +122,14 @@
       }
     };
 
-    // wait for the display font (capped) so the digits don't swap typeface mid-count,
-    // and give the page's one-off layout work a moment to finish before anything moves
-    await Promise.race([document.fonts ? document.fonts.load('900 120px "Fraunces"') : null, wait(1500)]).catch(() => {});
+    // give the page's one-off layout work a moment to finish before anything moves
     await wait(150);
     if (done || intro.classList.contains("lift")) return;
 
+    // a short ignition rumble, then straight up
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
-    at(0, () => show("3"));
-    at(800, () => show("2"));
-    at(1600, () => { show("1"); intro.classList.add("ignite"); billow(8, 160); });
-    at(2400, () => { show("Liftoff!", "go"); intro.classList.add("liftoff"); billow(18, 420); fly(); });
+    at(0, () => { intro.classList.add("ignite"); billow(8, 160); });
+    at(550, () => { intro.classList.add("liftoff"); billow(18, 420); fly(); });
 
     // the rocket climbs and the curtain's edge stays locked just under its tail,
     // so the page is uncovered right behind it
@@ -168,6 +159,44 @@
       };
       flightRaf = requestAnimationFrame(step);
     }
+  }
+
+  /* ---------- resume viewer: read it in the page, download optional ---------- */
+  const resume = $("#resume");
+  // phones can't show a PDF inside a frame, so there the link just opens the browser's own viewer
+  if (resume.showModal && matchMedia("(min-width: 761px) and (pointer: fine)").matches) {
+    const frame = resume.querySelector("iframe");
+    $$("[data-resume]").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!frame.src) frame.src = "resume.pdf#view=FitH";
+      resume.showModal();
+      document.body.style.overflow = "hidden";
+    }));
+    resume.querySelector("[data-close]").addEventListener("click", () => resume.close());
+    resume.addEventListener("click", (e) => { if (e.target === resume) resume.close(); }); // click the backdrop
+    resume.addEventListener("close", () => { document.body.style.overflow = ""; });
+  }
+
+  /* ---------- cursor: a glowing ring that trails the pointer and swells over anything clickable ---------- */
+  const ring = $("#cursor");
+  if (!reduce && matchMedia("(pointer: fine)").matches) {
+    document.documentElement.classList.add("custom-cursor");
+    let x = -100, y = -100, rx = x, ry = y, raf = 0;
+    const follow = () => {
+      rx += (x - rx) * 0.2;
+      ry += (y - ry) * 0.2;
+      ring.style.transform = `translate(${rx}px, ${ry}px)`;
+      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.3 ? requestAnimationFrame(follow) : 0;
+    };
+    addEventListener("pointermove", (e) => {
+      x = e.clientX; y = e.clientY;
+      ring.classList.add("on");
+      ring.classList.toggle("hot", !!e.target.closest("a, button, [role=button], #rocket"));
+      if (!raf) raf = requestAnimationFrame(follow);
+    }, { passive: true });
+    addEventListener("pointerdown", () => ring.classList.add("down"));
+    addEventListener("pointerup", () => ring.classList.remove("down"));
+    document.addEventListener("pointerleave", () => ring.classList.remove("on"));
   }
 
   /* ---------- shooting stars, now and then ---------- */
@@ -337,7 +366,7 @@
       const t = (i / 14) * Math.PI * 2, d = 50 + Math.random() * 50;
       s.className = "spark";
       s.textContent = i % 3 ? "✦" : "+";
-      s.style.cssText = `left:${p.x - 8}px;top:${p.y - 9}px;--dx:${Math.cos(t) * d}px;--dy:${Math.sin(t) * d}px;color:var(--${["orange", "pink", "blue", "teal"][i % 4]})`;
+      s.style.cssText = `left:${p.x - 8}px;top:${p.y - 9}px;--dx:${Math.cos(t) * d}px;--dy:${Math.sin(t) * d}px;color:var(--${["coral", "pink", "sun", "mint"][i % 4]})`;
       s.addEventListener("animationend", () => s.remove());
       smoke.append(s);
     }

@@ -21,11 +21,10 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="booting">
-  <!-- first-load intro: countdown, liftoff, then the curtain follows the rocket up -->
+  <!-- first-load intro: ignition, liftoff, then the curtain follows the rocket up -->
   <div id="intro" aria-hidden="true">
     <div class="intro-stars"></div>
-    <p class="intro-label">Mission AS-21 · Pre-launch checks</p>
-    <div class="intro-count"><span id="count">3</span></div>
+    <p class="intro-label">Mission AS-21 · Liftoff</p>
     <div class="intro-pad">
       <div class="intro-rocket"></div>
       <div class="intro-smoke"></div>
@@ -92,7 +91,7 @@
           </dl>
           <p class="hero-cta hi" data-hi="4">
             <a class="btn primary" href="#log">See my projects ↓</a>
-            <a class="btn" href="resume.pdf" target="_blank">Resume (PDF)</a>
+            <a class="btn" href="resume.pdf" target="_blank" data-resume>View resume</a>
           </p>
         </div>
 
@@ -333,7 +332,7 @@
         <li><a href="https://www.linkedin.com/in/aayush-sharma-11374b411/" target="_blank" rel="noreferrer">LinkedIn</a></li>
         <li><a href="https://leetcode.com/u/Aayush9139/" target="_blank" rel="noreferrer">LeetCode</a></li>
         <li><a href="https://x.com/Aayush9139" target="_blank" rel="noreferrer">X</a></li>
-        <li><a href="resume.pdf" target="_blank">Resume (PDF)</a></li>
+        <li><a href="resume.pdf" target="_blank" data-resume>Resume</a></li>
       </ul>
       <div class="pad" aria-hidden="true"><span>Landing pad</span></div>
     </section>
@@ -342,6 +341,16 @@
   <footer class="foot">
     <p>© <span id="year"></span> Aayush Sharma · Hand-set in HTML, CSS and a little JavaScript · No cookies · Avatar: fan art of Yato from <i>Noragami</i>.</p>
   </footer>
+
+  <dialog id="resume" aria-label="Resume">
+    <div class="resume-bar">
+      <span>Resume · Aayush Sharma</span>
+      <a class="btn" href="resume.pdf" download>Download</a>
+      <button class="btn" type="button" data-close>Close ✕</button>
+    </div>
+    <iframe title="Resume (PDF)" loading="lazy"></iframe>
+  </dialog>
+  <div id="cursor" aria-hidden="true"></div>
 
   <script src="script.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
