@@ -1,0 +1,51 @@
+Aayush Sharma
+Backend Python Developer | Software Engineering Intern (2027 batch)
+SUMMARY
+CS undergraduate (B.Tech 2027) building backend systems in Python and full-stack apps with the MERN stack: REST APIs, auth,
+async pipelines and LLM/RAG applications. I have deployed a tested full-stack product and had pull requests merged into open-
+source projects, including Matterbridge (1k+ stars).
+TECHNICAL SKILLS
+Languages: Python, JavaScript, TypeScript, SQL
+Backend: FastAPI, Django, Flask, Node.js, Express.js, SQLAlchemy, REST APIs, WebSockets, async, OAuth 2.0
+Databases: PostgreSQL, MySQL, MongoDB, SQLite (FTS5), ChromaDB (vector DB)
+AI / LLM: RAG, embeddings, semantic search, few-shot prompting, LLM evaluation, Groq, Gemini, Ollama
+Testing & DevOps: pytest, Vitest, Docker, GitHub Actions, Render, Vercel, AWS (EC2, S3, IAM, VPC), Git
+Frontend & Desktop: React, Vite, TailwindCSS, Bootstrap, Electron
+PROJECTS
+AI Support Agent for Customer Support  github.com/Aayush-shrma/AI-support-agent
+Python, Groq API (Llama / GPT-OSS), ChromaDB, RAG, few-shot prompting
+Classified support tickets into 6 intents at 92.1% accuracy vs. a 55.2% majority-class baseline on Twitter AppleSupport data.
+Built RAG reply drafting grounded in 239 hand-labeled real support replies, with generic brush-off replies filtered out.
+Built auto-handle vs. escalate routing that sends billing, account and safety issues to humans; validated the LLM judge against
+human ratings.
+DayLog: AI Daily Log & Streak Tracker  daylog-v1.vercel.app | github.com/Aayush-shrma/daylog-v1
+Python, FastAPI, SQLAlchemy 2.0, PostgreSQL (Neon), React, TypeScript, Docker, pytest
+Built and deployed a full-stack app that turns messy daily notes into clean summaries and tweet-ready drafts with an LLM,
+with a 365-day heatmap, streaks and log search.
+Implemented auth from scratch: argon2 password hashing, email verification with hashed single-use tokens, Google OAuth,
+httpOnly session cookies, CSRF origin checks and per-IP / per-account login rate limiting.
+Added bring-your-own-key LLM support: user API keys stay in the browser and are never stored or logged by the server.
+Backed by 148 passing tests; shipped as a multi-stage Docker image on Render with the React frontend on Vercel.
+Second Brain: AI-Powered Desktop Memory App  github.com/Aayush-shrma/Second-brain
+Python, FastAPI, React, SQLite FTS5, ChromaDB, Ollama, Qwen2.5-VL, sentence-transformers, WebSockets
+Built a fully local app for natural-language search over files, browser history and clipboard; a real-time pipeline indexes
+documents, images (OCR + vision captions) and code across 10,000+ items.
+Engineered hybrid search combining ChromaDB vector similarity with SQLite FTS5 full-text search, re-ranked by recency.
+Built async LLM auto-tagging that streams live updates to a React dashboard over WebSockets.
+Drawzy: Cross-Platform Screen Annotation App  github.com/Aayush-shrma/drawzy
+JavaScript, Electron, Rough.js, GitHub Actions
+Built and released a Windows/macOS/Linux desktop app and Chrome extension for drawing over any screen with one
+shortcut; installers built by GitHub Actions (4 releases).
+Handled click-through overlays, Wayland/GNOME global shortcuts and macOS full-screen spaces; Excalidraw file support.
+OPEN SOURCE CONTRIBUTIONS
+Matterbridge (TypeScript, 1k+ stars): fixed uninitialised thermostat state in default presets + regression test. Merged #656.
+laya-guard (Python, AI-agent guardrail): aligned the verdict log field with the API, keeping legacy logs readable. Merged #61.
+Islet (C#, Windows utility): built clipboard history with configurable auto-expiry, DPAPI encryption, password-manager
+exclusion and 19 unit tests (~950 lines). Merged.
+EDUCATION
+B.Tech, Computer Science and Engineering | Parul University  Expected 2027
+CGPA: 7.09/10 | 12th: 81.25% | 10th: 100%
+ACHIEVEMENTS & CERTIFICATIONS
+LeetCode: 157 problems solved (81 easy, 63 medium, 13 hard).
+NPTEL Introduction to Internet of Things (IIT Kharagpur, JulOct 2026): Elite, 84% score.
+Other certifications: NPTEL Computer Networking; AWS Fundamentals (EC2, S3, IAM, VPC).

@@ -18,9 +18,8 @@
 
   /* ---------- scroll reveals and counters ---------- */
   // stagger siblings in a group so they arrive one after another
-  ["#launch .highlights li", ".docks li", ".skills .skill", ".badges li"].forEach((sel) =>
+  ["#launch .highlights li", ".docks li", ".badges li"].forEach((sel) =>
     $$(sel).forEach((el, i) => el.style.setProperty("--d", `${i * 0.1}s`)));
-  $$(".skill").forEach((s) => s.querySelectorAll(".chip").forEach((c, i) => c.style.setProperty("--i", i)));
 
   function countUp(el) {
     const raw = el.dataset.count, end = parseFloat(raw), dec = (raw.split(".")[1] || "").length;
@@ -181,6 +180,122 @@
     resume.addEventListener("close", () => { document.body.style.overflow = ""; });
   }
 
+  /* ---------- Seek: searches this page, the text in its screenshots (/img) and the resume (/pdf) ---------- */
+  const q = $("#seek-q"), list = $("#seek-list"), status = $("#seek-status");
+  const text = (el) => el.textContent.replace(/\s+/g, " ").trim();
+  const goTo = (el) => () => {
+    q.blur();
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    el.classList.remove("found");
+    void el.offsetWidth; // restart the animation
+    el.classList.add("found");
+  };
+  const page = [
+    ...$$(".world").map((el) => ({ el, title: text(el.querySelector("h3")), sub: text(el.querySelector(".tag")), body: [...el.querySelectorAll(".tag, li, .chips span")].map(text).join(" · ") })),
+    ...$$(".docks li").map((el) => ({ el, title: text(el.querySelector("h3 a")).replace(" ↗", ""), sub: text(el.querySelector("p")), body: text(el.querySelector(".lang")) + " · " + text(el.querySelector("p")) })),
+    ...$$(".skill").map((el) => ({ el, title: text(el.querySelector("dt")), sub: text(el.querySelector("dd")) })),
+    ...$$(".ticket, .badges li").map((el) => ({ el, title: text(el.querySelector("h3") || el), sub: "Education" })),
+    ...$$(".big-mail a, .channels a").map((el) => ({ el, title: text(el), sub: "Contact" })),
+  ].map((r) => ({ body: text(r.el), ...r, run: goTo(r.el) }));
+  const images = $$("img[data-text]").map((el) => ({ title: el.getAttribute("src").split("/").pop(), body: el.dataset.text, run: goTo(el.closest(".world")) }));
+  const openResume = () => $("[data-resume]").click();
+  const fill = (v) => () => { q.value = v; q.focus(); search(); };
+  const hints = [
+    { title: "rust", sub: "Search the projects, skills and pull requests on this page" },
+    { title: "/img stock never gets released", sub: "Find a screenshot by the text inside it" },
+    { title: "/pdf argon2", sub: "Search inside my resume" },
+  ].map((h) => ({ ...h, run: fill(h.title) }));
+
+  let pdf = null, rows = [], sel = 0;
+  const loadPdf = () => pdf || (pdf = fetch("assets/resume.txt")
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((t) => t.split("\n").filter(Boolean).map((line) => ({ title: "resume.pdf", body: line, run: openResume })))
+    .catch((e) => { pdf = null; throw e; }));
+
+  // every word must appear; matches in the title come first
+  function match(items, words) {
+    const has = (s, w) => s.toLowerCase().includes(w);
+    const score = (r) => words.filter((w) => has(r.title, w)).length;
+    return items.filter((r) => words.every((w) => has(r.title + " " + r.body, w))).sort((a, b) => score(b) - score(a));
+  }
+
+  // text with the matched words marked, built from nodes so typed text is never parsed as HTML
+  function marked(tag, str, words) {
+    const el = document.createElement(tag);
+    if (!words.length) { el.textContent = str; return el; }
+    const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+    str.split(re).forEach((part, i) => {
+      if (i % 2) { const m = document.createElement("mark"); m.textContent = part; el.append(m); } else el.append(part);
+    });
+    return el;
+  }
+  // start the line a little before the first match so it isn't cut off
+  function snippet(str, words) {
+    const at = Math.min(...words.map((w) => str.toLowerCase().indexOf(w)).filter((i) => i >= 0));
+    return at > 24 && at < Infinity ? "…" + str.slice(str.indexOf(" ", at - 24) + 1) : str;
+  }
+
+  function select(i) {
+    sel = i;
+    [...list.children].forEach((el, n) => el.setAttribute("aria-selected", n === sel));
+    const el = list.children[sel];
+    if (!el) return q.removeAttribute("aria-activedescendant");
+    q.setAttribute("aria-activedescendant", el.id);
+    // scroll the list only; scrollIntoView would move the page too
+    if (el.offsetTop < list.scrollTop + list.offsetTop) list.scrollTop = el.offsetTop - list.offsetTop - 6;
+    else if (el.offsetTop + el.offsetHeight > list.scrollTop + list.offsetTop + list.clientHeight) list.scrollTop = el.offsetTop + el.offsetHeight - list.offsetTop - list.clientHeight + 6;
+  }
+
+  function show(found, words, note) {
+    rows = found;
+    list.replaceChildren(...rows.map((r, i) => {
+      const el = document.createElement("div");
+      el.className = "seek-row";
+      el.id = "seek-r" + i;
+      el.setAttribute("role", "option");
+      const line = r.sub && words.every((w) => (r.title + r.sub).toLowerCase().includes(w)) ? r.sub : r.body || r.sub;
+      el.append(marked("b", r.title, words), marked("small", snippet(line, words), words));
+      el.addEventListener("pointermove", () => { if (sel !== i) select(i); });
+      el.addEventListener("click", r.run);
+      return el;
+    }));
+    list.scrollTop = 0;
+    status.textContent = note;
+    select(0);
+  }
+
+  async function search() {
+    const raw = q.value.trim(), cmd = (raw.match(/^\/(img|pdf)(?=\s|$)/i) || [])[1]?.toLowerCase();
+    const words = raw.slice(cmd ? 4 : 0).toLowerCase().split(/\s+/).filter(Boolean);
+    if (!raw || (raw[0] === "/" && !cmd)) return show(hints, [], "Try one of these");
+    let items = cmd === "img" ? images : page;
+    if (cmd === "pdf") {
+      try { items = await loadPdf(); } catch { return show([], [], "Couldn't load the resume text"); }
+      if (q.value.trim() !== raw) return; // typed on while it loaded
+    }
+    const found = match(items, words);
+    show(found, words, found.length ? `${found.length} result${found.length > 1 ? "s" : ""}` : "Nothing matches that");
+  }
+
+  q.addEventListener("input", search);
+  q.addEventListener("keydown", (e) => {
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && rows.length) {
+      e.preventDefault();
+      select((sel + (e.key === "ArrowDown" ? 1 : rows.length - 1)) % rows.length);
+    } else if (e.key === "Enter" && !e.isComposing) rows[sel]?.run();
+    else if (e.key === "Escape") { if (q.value) { q.value = ""; search(); } else q.blur(); }
+  });
+  const find = (e) => {
+    e.preventDefault();
+    q.focus({ preventScroll: true });
+    $("#seek").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: matchMedia("(max-width: 760px)").matches ? "start" : "center" });
+  };
+  $$("[data-find]").forEach((a) => a.addEventListener("click", find));
+  addEventListener("keydown", (e) => {
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && e.target !== q && !document.querySelector("dialog[open]") && !document.body.classList.contains("flying")) find(e);
+  });
+  search();
+
   /* ---------- cursor: a glowing ring that trails the pointer and swells over anything clickable ---------- */
   const ring = $("#cursor");
   if (!reduce && matchMedia("(pointer: fine)").matches) {
@@ -195,7 +310,7 @@
     addEventListener("pointermove", (e) => {
       x = e.clientX; y = e.clientY;
       ring.classList.add("on");
-      ring.classList.toggle("hot", !!e.target.closest("a, button, [role=button], #rocket"));
+      ring.classList.toggle("hot", !!e.target.closest("a, button, [role=button], [role=option], #rocket"));
       if (!raf) raf = requestAnimationFrame(follow);
     }, { passive: true });
     addEventListener("pointerdown", () => ring.classList.add("down"));
@@ -233,13 +348,13 @@
       const x = r() * W, y = r() * H, k = r(), tw = r() < 0.2 ? " twinkle" : "";
       const delay = `animation-delay:${(r() * 3).toFixed(2)}s;`;
       if (k < 0.6) html += `<span class="star dot${tw}" style="left:${x}px;top:${y}px;opacity:${0.25 + r() * 0.5};${delay}"></span>`;
-      else html += `<span class="star${tw}" style="left:${x}px;top:${y}px;font-size:${8 + r() * 12}px;opacity:${0.35 + r() * 0.5};${delay}">${k < 0.85 ? "+" : "✦"}</span>`;
+      else if (Math.abs(x - W / 2) > Math.min(W, 1080) / 2) html += `<span class="star${tw}" style="left:${x}px;top:${y}px;font-size:${8 + r() * 12}px;opacity:${0.35 + r() * 0.5};${delay}">${k < 0.85 ? "+" : "✦"}</span>`;
     }
     sky.innerHTML = html;
   }
 
   function buildPath() {
-    const W = document.documentElement.clientWidth;
+    const W = document.body.clientWidth; // the root element's width can still include the scrollbar here
     const H = document.documentElement.scrollHeight;
     svg.setAttribute("width", W);
     svg.setAttribute("height", H);
@@ -256,15 +371,16 @@
     const pts = [];
     const stages = document.querySelectorAll(".stage");
     stages.forEach((s, i) => {
-      const top = s.offsetTop, bot = top + s.offsetHeight, x = i % 2 ? leftX : rightX;
-      pts.push([x, top + (i === 0 ? 90 : 60)]);
-      pts.push([x + (i % 2 ? wobble : -wobble), (top + bot) / 2]);
-      if (i < stages.length - 1) pts.push([x, bot - 80]); // last stage: head for the pad instead
+      const top = s.offsetTop, bot = top + s.offsetHeight, last = i === stages.length - 1;
+      const x = i % 2 && !last ? leftX : rightX; // the last stage stays right, clear of the email address
+      pts.push([x, top + 90]);
+      if (last) return; // head for the pad instead
+      pts.push([x + (i % 2 ? wobble : -wobble), (top + bot) / 2], [x, bot + 20]);
     });
     // final approach: straight down onto the landing pad
     const pad = document.querySelector(".pad").getBoundingClientRect();
     const padX = pad.left + pad.width / 2, padY = pad.bottom + scrollY - 28 - 30 * size; // nozzle sits on the striped deck
-    pts.push([padX, padY - 140], [padX, padY]);
+    pts.push([rightX, padY - 170], [padX + 40, padY - 85], [padX, padY - 50], [padX, padY]);
 
     // Catmull-Rom through the waypoints, as cubic Béziers
     let d = `M${pts[0][0]},${pts[0][1]}`;
