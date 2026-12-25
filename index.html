@@ -81,17 +81,17 @@
     <section class="hero stage" id="launch">
       <div class="hero-grid">
         <div class="hero-text">
+          <p class="status hi" data-hi="1"><span class="pulse"></span> Available now · SWE internships · 2027 batch</p>
           <h1 class="title" aria-label="Aayush Sharma">
             <span class="line"><span class="word" data-text="Aayush">Aayush</span></span>
             <span class="line"><span class="word" data-text="Sharma">Sharma</span></span>
           </h1>
           <p class="lede hi" data-hi="2">
             I build backend systems in Python and, lately, desktop apps in Rust.
-            The newest is <mark>Seek</mark>, a search bar for everything on your PC.
+            The newest is <mark>Seek</mark>, a search bar for your whole PC.
           </p>
           <dl class="telemetry hi" data-hi="3">
-            <div><dt>Looking for</dt><dd>Software engineering internship</dd></div>
-            <div><dt>Degree</dt><dd>B.Tech CSE, 2027 · Parul University</dd></div>
+            <div><dt>Degree</dt><dd>B.Tech CSE · Parul University</dd></div>
             <div><dt>Base</dt><dd>India · open to relocation</dd></div>
             <div><dt>Local time</dt><dd id="clock">--:--</dd></div>
           </dl>
@@ -123,6 +123,13 @@
       </ul>
     </section>
 
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Python ✦ Rust ✦ FastAPI ✦ PostgreSQL ✦ RAG ✦ React ✦ Docker ✦ ChromaDB ✦ WebSockets ✦ TypeScript ✦ Electron ✦ pytest ✦ </span>
+        <span>Python ✦ Rust ✦ FastAPI ✦ PostgreSQL ✦ RAG ✦ React ✦ Docker ✦ ChromaDB ✦ WebSockets ✦ TypeScript ✦ Electron ✦ pytest ✦ </span>
+      </div>
+    </div>
+
     <!-- 01 · PROJECTS -->
     <section class="stage" id="log">
       <header class="stage-head rv">
@@ -133,7 +140,8 @@
 
       <article class="world rv" id="seek" style="--c: var(--lilac)">
         <!-- a browser rebuild of Seek's search bar; script.js searches this page with it -->
-        <div class="seek-box">
+        <div class="shot seek-box">
+          <div class="win-bar"><i></i><i></i><i></i><span>seek · alt+space</span></div>
           <div class="seek-bar">
             <input id="seek-q" type="text" role="combobox" aria-label="Search this site" aria-expanded="true" aria-controls="seek-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search projects, /img, /pdf…">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
@@ -301,16 +309,35 @@
       <header class="stage-head rv">
         <span class="stage-no">03</span>
         <h2>Skills</h2>
-        <p>Bold is what I use most.</p>
+        <p>What I work with, grouped by job.</p>
       </header>
-      <dl class="skills">
-        <div class="skill rv" style="--c: var(--coral)"><dt>Languages</dt><dd><b>Python</b>, <b>TypeScript</b>, JavaScript, Rust, SQL</dd></div>
-        <div class="skill rv" style="--c: var(--sun)"><dt>Backend</dt><dd><b>FastAPI</b>, <b>REST APIs</b>, Django, Flask, Node.js, Express, WebSockets, async, OAuth 2.0</dd></div>
-        <div class="skill rv" style="--c: var(--mint)"><dt>Databases</dt><dd><b>PostgreSQL</b>, <b>SQLAlchemy</b>, MySQL, MongoDB, SQLite FTS5, ChromaDB</dd></div>
-        <div class="skill rv" style="--c: var(--pink)"><dt>AI &amp; LLMs</dt><dd><b>RAG</b>, <b>embeddings</b>, semantic search, few-shot prompting, LLM evaluation, Groq, Gemini, Ollama</dd></div>
-        <div class="skill rv" style="--c: var(--lilac)"><dt>Frontend &amp; desktop</dt><dd><b>React</b>, Vite, Tailwind, Bootstrap, Tauri, Electron</dd></div>
-        <div class="skill rv" style="--c: var(--fg)"><dt>Testing &amp; DevOps</dt><dd><b>pytest</b>, <b>Docker</b>, <b>Git</b>, GitHub Actions, Vitest, AWS, Vercel, Render</dd></div>
-      </dl>
+      <p class="legend rv"><span class="chip core">Filled</span> = what I use most and ship with &nbsp; <span class="chip">Outline</span> = used in projects</p>
+      <div class="skills">
+        <div class="skill rv" style="--c: var(--coral)">
+          <h3><span>⌘</span> Languages</h3>
+          <p><span class="chip core">Python</span><span class="chip core">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Rust</span><span class="chip">SQL</span></p>
+        </div>
+        <div class="skill rv" style="--c: var(--sun)">
+          <h3><span>⚙</span> Backend</h3>
+          <p><span class="chip core">FastAPI</span><span class="chip core">REST APIs</span><span class="chip">Django</span><span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">WebSockets</span><span class="chip">async</span><span class="chip">OAuth 2.0</span></p>
+        </div>
+        <div class="skill rv" style="--c: var(--mint)">
+          <h3><span>▤</span> Databases</h3>
+          <p><span class="chip core">PostgreSQL</span><span class="chip core">SQLAlchemy</span><span class="chip">MySQL</span><span class="chip">MongoDB</span><span class="chip">SQLite FTS5</span><span class="chip">ChromaDB</span></p>
+        </div>
+        <div class="skill rv" style="--c: var(--pink)">
+          <h3><span>✦</span> AI &amp; LLMs</h3>
+          <p><span class="chip core">RAG</span><span class="chip core">Embeddings</span><span class="chip">Semantic search</span><span class="chip">Few-shot prompting</span><span class="chip">LLM evaluation</span><span class="chip">Groq</span><span class="chip">Gemini</span><span class="chip">Ollama</span></p>
+        </div>
+        <div class="skill rv" style="--c: var(--lilac)">
+          <h3><span>◐</span> Frontend &amp; desktop</h3>
+          <p><span class="chip core">React</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">Bootstrap</span><span class="chip">Electron</span><span class="chip">Tauri</span></p>
+        </div>
+        <div class="skill rv" style="--c: var(--fg)">
+          <h3><span>⚒</span> Testing &amp; DevOps</h3>
+          <p><span class="chip core">pytest</span><span class="chip core">Docker</span><span class="chip core">Git</span><span class="chip">GitHub Actions</span><span class="chip">Vitest</span><span class="chip">AWS</span><span class="chip">Vercel</span><span class="chip">Render</span></p>
+        </div>
+      </div>
     </section>
 
     <!-- 04 · EDUCATION -->
