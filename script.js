@@ -18,8 +18,10 @@
 
   /* ---------- scroll reveals and counters ---------- */
   // stagger siblings in a group so they arrive one after another
-  ["#launch .highlights li", ".docks li", ".badges li"].forEach((sel) =>
+  ["#launch .highlights li", ".docks li", ".skills .skill", ".badges li"].forEach((sel) =>
     $$(sel).forEach((el, i) => el.style.setProperty("--d", `${i * 0.1}s`)));
+
+  $$(".skill").forEach((s) => s.querySelectorAll(".chip").forEach((c, i) => c.style.setProperty("--i", i)));
 
   function countUp(el) {
     const raw = el.dataset.count, end = parseFloat(raw), dec = (raw.split(".")[1] || "").length;
@@ -193,7 +195,7 @@
   const page = [
     ...$$(".world").map((el) => ({ el, title: text(el.querySelector("h3")), sub: text(el.querySelector(".tag")), body: [...el.querySelectorAll(".tag, li, .chips span")].map(text).join(" · ") })),
     ...$$(".docks li").map((el) => ({ el, title: text(el.querySelector("h3 a")).replace(" ↗", ""), sub: text(el.querySelector("p")), body: text(el.querySelector(".lang")) + " · " + text(el.querySelector("p")) })),
-    ...$$(".skill").map((el) => ({ el, title: text(el.querySelector("dt")), sub: text(el.querySelector("dd")) })),
+    ...$$(".skill").map((el) => ({ el, title: text(el.querySelector("h3")).slice(2), sub: [...el.querySelectorAll(".chip")].map(text).join(", "), body: "Skills" })),
     ...$$(".ticket, .badges li").map((el) => ({ el, title: text(el.querySelector("h3") || el), sub: "Education" })),
     ...$$(".big-mail a, .channels a").map((el) => ({ el, title: text(el), sub: "Contact" })),
   ].map((r) => ({ body: text(r.el), ...r, run: goTo(r.el) }));
@@ -216,7 +218,7 @@
   function match(items, words) {
     const has = (s, w) => s.toLowerCase().includes(w);
     const score = (r) => words.filter((w) => has(r.title, w)).length;
-    return items.filter((r) => words.every((w) => has(r.title + " " + r.body, w))).sort((a, b) => score(b) - score(a));
+    return items.filter((r) => words.every((w) => has(`${r.title} ${r.sub || ""} ${r.body}`, w))).sort((a, b) => score(b) - score(a));
   }
 
   // text with the matched words marked, built from nodes so typed text is never parsed as HTML
@@ -348,7 +350,7 @@
       const x = r() * W, y = r() * H, k = r(), tw = r() < 0.2 ? " twinkle" : "";
       const delay = `animation-delay:${(r() * 3).toFixed(2)}s;`;
       if (k < 0.6) html += `<span class="star dot${tw}" style="left:${x}px;top:${y}px;opacity:${0.25 + r() * 0.5};${delay}"></span>`;
-      else if (Math.abs(x - W / 2) > Math.min(W, 1080) / 2) html += `<span class="star${tw}" style="left:${x}px;top:${y}px;font-size:${8 + r() * 12}px;opacity:${0.35 + r() * 0.5};${delay}">${k < 0.85 ? "+" : "✦"}</span>`;
+      else html += `<span class="star${tw}" style="left:${x}px;top:${y}px;font-size:${8 + r() * 12}px;opacity:${0.35 + r() * 0.5};${delay}">${k < 0.85 ? "+" : "✦"}</span>`;
     }
     sky.innerHTML = html;
   }
@@ -371,16 +373,15 @@
     const pts = [];
     const stages = document.querySelectorAll(".stage");
     stages.forEach((s, i) => {
-      const top = s.offsetTop, bot = top + s.offsetHeight, last = i === stages.length - 1;
-      const x = i % 2 && !last ? leftX : rightX; // the last stage stays right, clear of the email address
-      pts.push([x, top + 90]);
-      if (last) return; // head for the pad instead
-      pts.push([x + (i % 2 ? wobble : -wobble), (top + bot) / 2], [x, bot + 20]);
+      const top = s.offsetTop, bot = top + s.offsetHeight, x = i % 2 ? leftX : rightX;
+      pts.push([x, top + (i === 0 ? 90 : 60)]);
+      pts.push([x + (i % 2 ? wobble : -wobble), (top + bot) / 2]);
+      if (i < stages.length - 1) pts.push([x, bot - 80]); // last stage: head for the pad instead
     });
     // final approach: straight down onto the landing pad
     const pad = document.querySelector(".pad").getBoundingClientRect();
     const padX = pad.left + pad.width / 2, padY = pad.bottom + scrollY - 28 - 30 * size; // nozzle sits on the striped deck
-    pts.push([rightX, padY - 170], [padX + 40, padY - 85], [padX, padY - 50], [padX, padY]);
+    pts.push([padX, padY - 140], [padX, padY]);
 
     // Catmull-Rom through the waypoints, as cubic Béziers
     let d = `M${pts[0][0]},${pts[0][1]}`;
